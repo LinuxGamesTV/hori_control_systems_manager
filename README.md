@@ -1,4 +1,4 @@
-# Hori Cotrol Syystems Manager - Hori Steering Wheelss Manager for Linux
+# Hori Cotrol Syystems Manager - Hori Steering Wheel Manager for Linux
 
 <p align="center">
   <img src="data/oversteer-readme.png">
