@@ -7,17 +7,17 @@ conf.set('pythondir', join_paths(prefix, py_path))
 conf.set('icondir', join_paths(prefix, icondir))
 
 configure_file(
-  input: 'oversteer.in',
-  output: 'oversteer',
+  input: 'hori_control_systems_manager.in',
+  output: 'hori_control_systems_manager',
   configuration: conf,
   install: true,
   install_dir: get_option('bindir')
 )
 
-oversteer = join_paths(meson.project_build_root(), 'bin', 'oversteer')
+hori_control_systems_manager = join_paths(meson.project_build_root(), 'bin', 'hori_control_systems_manager')
 run_target('run',
-  command: [oversteer],
+  command: [hori_control_systems_manager],
 )
 run_target('run_debug',
-  command: [oversteer, '--debug'],
+  command: [hori_control_systems_manager, '--debug'],
 )
