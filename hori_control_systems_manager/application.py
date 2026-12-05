@@ -24,7 +24,7 @@ class Application:
             self.udev_path = None
 
     def run(self, argv):
-        parser = argparse.ArgumentParser(prog=argv[0], description=_("Oversteer - Steering Wheel Manager"))
+        parser = argparse.ArgumentParser(prog=argv[0], description=_("Hori Control Systems Manager - Steering Wheel Manager"))
         parser.add_argument('command', nargs='*', help=_("Run as command's companion"))
         parser.add_argument('--device', help=_("Device path"))
         parser.add_argument('--list', action='store_true', help=_("list connected devices"))
@@ -54,7 +54,7 @@ class Application:
         argc = len(sys.argv[1:])
 
         if args.version:
-            print("Oversteer v" + self.version)
+            print("Hori Control Systems Manager v" + self.version)
             exit(0)
 
         if args.debug:

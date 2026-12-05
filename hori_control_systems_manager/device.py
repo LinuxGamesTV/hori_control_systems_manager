@@ -445,7 +445,7 @@ class Device:
         if event.type != ecodes.EV_ABS:
             return event
 
-        if self.usb_id == wid.HORI_TCS:
+        if self.usb_id == wid.HORI_TCS_WHEEL:
             return self.normalize_hori_event(event)
 
         if self.usb_id in [wid.LG_WFF]:

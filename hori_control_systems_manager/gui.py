@@ -68,7 +68,7 @@ class Gui:
 
         signal.signal(signal.SIGINT, self.sig_int_handler)
 
-        self.config_path = save_config_path('oversteer')
+        self.config_path = save_config_path('hori_control_systems_manager')
 
         self.load_preferences()
 
@@ -77,7 +77,7 @@ class Gui:
 
         self.ui = GtkUi(self, argv)
         self.ui.set_app_version(self.app.version)
-        self.ui.set_app_icon(os.path.join(self.app.icondir, 'io.github.berarma.Oversteer.svg'))
+        self.ui.set_app_icon(os.path.join(self.app.icondir, 'io.github.LinuxGamesTV.hori_control_systems_manager.svg'))
         self.ui.set_languages(self.languages)
 
         self.ui.set_language(self.locale)

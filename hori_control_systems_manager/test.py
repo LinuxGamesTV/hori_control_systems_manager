@@ -47,7 +47,7 @@ class Test:
         except OSError:
             pass
 
-        self.device.set_range(900)
+        self.device.set_range(1800)
         self.device.set_ff_gain(100)
         self.device.set_autocenter(0)
 
