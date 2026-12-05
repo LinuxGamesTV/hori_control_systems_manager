@@ -17,7 +17,7 @@ class Application:
         self.icondir = icondir
         self.udev_path = self.datadir + '/udev/'
         self.target_dir = '/etc/udev/rules.d/'
-        self.profile_path = os.path.join(save_config_path('oversteer'), 'profiles')
+        self.profile_path = os.path.join(save_config_path('hori_control_systems_manager'), 'profiles')
         self.device_manager = None
 
         if not os.path.isdir(self.udev_path):
@@ -137,7 +137,7 @@ class Application:
 
         if start_gui:
             self.args = args
-            from oversteer.gui import Gui
+            from hori_control_systems_manager.gui import Gui
             Gui(self, model, argv)
             return
 
