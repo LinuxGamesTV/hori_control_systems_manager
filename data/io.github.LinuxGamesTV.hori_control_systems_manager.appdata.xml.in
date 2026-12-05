@@ -42,14 +42,15 @@
       <image>https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/oversteer-readme.png</image>
     </screenshot>
   </screenshots>
-  <releases>
-    <release version="0.0.1" date="2026-11-20">
-      <description>
-        <ul>
-          <li>Initial Support for Force Feedback Truck Cotrol System</li>
-        </ul>
-      </description>
-    </release>
+    <releases>
+      <release version="0.0.1" date="2026-11-20">
+        <description>
+          <ul>
+            <li>Initial Support for Force Feedback Truck Cotrol System</li>
+          </ul>
+        </description>
+      </release>
+    </releases>
   <url type="homepage">https://github.com/LinuxGamesTV/hori_control_systems_manager</url>
   <url type="bugtracker">https://github.com/LinuxGamesTV/hori_control_systems_manager/issues</url>
   <content_rating type="oars-1.0"/>
