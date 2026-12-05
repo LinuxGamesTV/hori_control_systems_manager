@@ -328,7 +328,7 @@ class GtkUi:
             self.ff_friction_level.set_sensitive(True)
             self.ff_friction_level.set_value(int(level))
 
-  def _build_device_settings_page(self, handlers):
+    def _build_device_settings_page(self, handlers):
         # Built in code: the rows are identical and only the wheels whose
         # driver provides these settings show them.
         # (name, label, tooltip, min, max)
