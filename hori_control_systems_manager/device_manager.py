@@ -9,7 +9,7 @@ class DeviceManager:
 
     def __init__(self):
         self.supported_wheels = {
-            wid.HORI_TCS_WHEEL_WHEEL: 1800,
+            wid.HORI_TCS_WHEEL: 1800,
         }
         self.devices = {}
         self.changed = True
