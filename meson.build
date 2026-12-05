@@ -30,7 +30,7 @@ elif udev_rules_dir == 'packed'
   udev_rules_dir = pkgdatadir + '/udev'
 endif
 
-install_subdir('oversteer', install_dir: py_path)
+install_subdir('hori_control_systems_manager', install_dir: py_path)
 subdir('data')
 subdir('bin')
 subdir('po')
