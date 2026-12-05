@@ -27,7 +27,7 @@ class GtkUi:
         )
 
         self.builder = Gtk.Builder()
-        self.builder.set_translation_domain('oversteer')
+        self.builder.set_translation_domain('Hori Control Systems Manager')
         self.builder.add_from_file(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'main.ui'))
 
         self._set_builder_objects()
@@ -63,7 +63,7 @@ class GtkUi:
         self._build_device_settings_page(handlers)        
         self.window.show_all()
         self.reset_view()
-        self._set_range_markers(1080)
+        self._set_range_markers(1800)
 
     def main(self):
         Gtk.main()
@@ -328,7 +328,7 @@ class GtkUi:
             self.ff_friction_level.set_sensitive(True)
             self.ff_friction_level.set_value(int(level))
 
-    def _build_device_settings_page(self, handlers):
+  def _build_device_settings_page(self, handlers):
         # Built in code: the rows are identical and only the wheels whose
         # driver provides these settings show them.
         # (name, label, tooltip, min, max)

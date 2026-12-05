@@ -29,7 +29,7 @@ class Device:
     last_axis_value = {
         ecodes.ABS_X: 0,
         ecodes.ABS_Y: 0,
-        ecodes.ABS_WHEEL: 0,
+        ecodes.ABS_Z: 0,
         ecodes.ABS_RX: 0,
         ecodes.ABS_RY: 0,
         ecodes.ABS_RZ: 0,
