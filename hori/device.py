@@ -425,7 +425,7 @@ class Device:
 
     def normalize_event(self, event):
         #
-        # Oversteer expects axes as follows:
+        # Hori Control System Manager expects axes as follows:
         #
         # - Steering wheel direction: ABS_X [0, 65535]
         # - Throttle: ABS_Z [0, 255]
@@ -505,18 +505,47 @@ class Device:
         return event
 
     def normalize_hori_event(self, event):
-        # The HORI Truck Control System wheel has two Linux drivers with
-        # different axis layouts. Pedals report 0 when released.
+        # Hori Control System Manager expects axes as follows:
         #
-        #   hid-hori-ffb:  steering ABS_X, throttle ABS_THROTTLE,
-        #                  brake ABS_RUDDER, clutch ABS_RZ,
-        #                  left stick ABS_Z/ABS_Y, right stick ABS_RX/ABS_RY
-        #   hid-hori:      steering ABS_WHEEL, throttle ABS_GAS,
-        #                  brake ABS_BRAKE, clutch ABS_RZ,
-        #                  left stick ABS_X/ABS_Y, right stick ABS_RX/ABS_RY
+        # - Steering wheel direction: ABS_Z [0, 65535]
+        # - Throttle: ABS_THROTTLE [0, 65535]
+        # - Brakes: ABS_BREAK [0, 65535]
+        # - Clutch: ABS_RZ [0, 65535]
+        # - Left Analog Stick (left/right): ABS_X [0, 65535]
+        # - Left Analog Stick (up/down): ABS_Y [0, 65535]
+        # - Right Analog Stick (left/right): ABS_RX [0, 65535]
+        # - Right Analog Stick (up/down): ABS_RY [0, 65535]
+        # - Hat X: ABS_HAT0X [-1, 1]
+        # - Hat Y: ABS_HAT0Y [-1, 1]
         #
-        # The sticks are moved out of the way so they aren't mistaken for
-        # the steering wheel or the pedals.
+        # The HORI Truck Control System wheel has two driver modes: native and Wine/Proton
+        # with different axis layouts. Pedals report 0 when released.
+        #
+        #   native:
+        #       - Steering wheel direction: ABS_Z [0, 65535]
+        #       - Throttle: ABS_THROTTLE [0, 65535]
+        #       - Brakes: ABS_BREAK [0, 65535]
+        #       - Clutch: ABS_RZ [0, 65535]
+        #       - Left Analog Stick (left/right): ABS_X [0, 65535]
+        #       - Left Analog Stick (up/down): ABS_Y [0, 65535]
+        #       - Right Analog Stick (left/right): ABS_RX [0, 65535]
+        #       - Right Analog Stick (up/down): ABS_RY [0, 65535]
+        #       - Hat X: ABS_HAT0X [-1, 1]
+        #       - Hat Y: ABS_HAT0Y [-1, 1]
+        #
+        #   Wine/Proton:
+        #       - Steering wheel direction: ABS_x [0, 65535]
+        #       - Throttle: ABS_THROTTLE [0, 65535]
+        #       - Brakes: ABS_BREAK [0, 65535]
+        #       - Clutch: ABS_RZ [0, 65535]
+        #       - Left Analog Stick (left/right): ABS_Z [0, 65535]
+        #       - Left Analog Stick (up/down): ABS_Y [0, 65535]
+        #       - Right Analog Stick (left/right): ABS_RX [0, 65535]
+        #       - Right Analog Stick (up/down): ABS_RY [0, 65535]
+        #       - Hat X: ABS_HAT0X [-1, 1]
+        #       - Hat Y: ABS_HAT0Y [-1, 1]
+        #
+
         if self.hori_wheel_axis is None:
             abs_codes = [code for code, _ in self.get_capabilities().get(ecodes.EV_ABS, [])]
             self.hori_wheel_axis = ecodes.ABS_WHEEL if ecodes.ABS_WHEEL in abs_codes else ecodes.ABS_X
@@ -524,20 +553,20 @@ class Device:
         if self.hori_wheel_axis == ecodes.ABS_WHEEL:
             mapping = {
                 ecodes.ABS_WHEEL: ecodes.ABS_X,
-                ecodes.ABS_GAS: ecodes.ABS_Z,
+                ecodes.ABS_THROTTLE: ecodes.ABS_,
                 ecodes.ABS_BRAKE: ecodes.ABS_RZ,
                 ecodes.ABS_RZ: ecodes.ABS_Y,
                 ecodes.ABS_X: ecodes.ABS_HAT1X,
                 ecodes.ABS_Y: ecodes.ABS_HAT1Y,
             }
-        else:
-            mapping = {
-                ecodes.ABS_THROTTLE: ecodes.ABS_Z,
-                ecodes.ABS_RUDDER: ecodes.ABS_RZ,
-                ecodes.ABS_RZ: ecodes.ABS_Y,
-                ecodes.ABS_Z: ecodes.ABS_HAT1X,
-                ecodes.ABS_Y: ecodes.ABS_HAT1Y,
-            }
+#        else:
+#            mapping = {
+#                ecodes.ABS_THROTTLE: ecodes.ABS_Z,
+#                ecodes.ABS_RUDDER: ecodes.ABS_RZ,
+#                ecodes.ABS_RZ: ecodes.ABS_Y,
+#                ecodes.ABS_Z: ecodes.ABS_HAT1X,
+#                ecodes.ABS_Y: ecodes.ABS_HAT1Y,
+#            }
 
         if event.code not in mapping:
             return event

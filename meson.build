@@ -1,5 +1,5 @@
-project('oversteer',
-  version: '0.8.3',
+project('hori_control_systems_manager',
+  version: '0.0.1',
   meson_version: '>= 0.56.0'
 )
 
