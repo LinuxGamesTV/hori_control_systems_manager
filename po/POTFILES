@@ -2,4 +2,4 @@ hori_control_systems_manager/application.py
 hori_control_systems_manager/gui.py
 hori_control_systems_manager/main.ui
 hori_control_systems_manager/combined_chart.py
-data/io.github.berarma.Oversteer.desktop.in
+data/io.github.LinuxGamesTV.hori_control_systems_manager.desktop.in
