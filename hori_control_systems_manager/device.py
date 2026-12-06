@@ -437,10 +437,10 @@ class Device:
         # - Hat Y: ABS_HAT0Y [-1, 1]
         #
 
-        if event.type == ecodes.EV_KEY:
-            if self.usb_id in [wid.LG_WFF]:
-                if event.code in [ecodes.BTN_GEAR_DOWN, ecodes.BTN_GEAR_UP]:
-                    event.code = event.code - ecodes.BTN_GEAR_DOWN + ecodes.BTN_TRIGGER
+#        if event.type == ecodes.EV_KEY:
+#            if self.usb_id in [wid.HORI_TCS_WHEEL]:
+#                if event.code in [ecodes.BTN_GEAR_DOWN, ecodes.BTN_GEAR_UP]:
+#                    event.code = event.code - ecodes.BTN_GEAR_DOWN + ecodes.BTN_TRIGGER
 
         if event.type != ecodes.EV_ABS:
             return event
@@ -448,61 +448,6 @@ class Device:
         if self.usb_id == wid.HORI_TCS_WHEEL:
             return self.normalize_hori_event(event)
 
-        if self.usb_id in [wid.LG_WFF]:
-            if event.code == ecodes.ABS_WHEEL:
-                event.code = ecodes.ABS_X
-                event.value = (event.value + 2048) * 16
-            elif event.code == ecodes.ABS_GAS:
-                event.code = ecodes.ABS_Z
-            elif event.code == ecodes.ABS_BRAKE:
-                event.code = ecodes.ABS_RZ
-        if event.code == ecodes.ABS_X:
-            if self.usb_id in [wid.LG_WFG, wid.LG_WFFG]:
-                event.value = event.value * 64
-            elif self.usb_id in [wid.LG_SFW, wid.LG_MOMO, wid.LG_MOMO2, wid.LG_DF, wid.LG_DFP, wid.LG_DFGT, wid.LG_G25, wid.LG_G27]:
-                event.value = event.value * 4
-            elif self.vendor_id == wid.VENDOR_CAMMUS:
-                event.value = event.value + 32768
-            elif self.usb_id in [wid.TM_T80H]:
-                event.value = event.value * 257
-        elif self.usb_id in [wid.LG_WFG, wid.LG_WFFG, wid.LG_SFW, wid.LG_MOMO, wid.LG_MOMO2, wid.LG_DF, wid.LG_DFP,
-                wid.LG_DFGT, wid.LG_G920]:
-            if event.code == ecodes.ABS_Y:
-                event.code = ecodes.ABS_Z
-            elif event.code == ecodes.ABS_Z:
-                event.code = ecodes.ABS_RZ
-            elif event.code == ecodes.ABS_RZ:
-                event.code = ecodes.ABS_Y
-        elif self.usb_id in [wid.TM_T248, wid.TM_T150, wid.TM_TMX]:
-            if event.code == ecodes.ABS_RZ:
-                event.code = ecodes.ABS_Z
-            elif event.code == ecodes.ABS_Y:
-                event.code = ecodes.ABS_RZ
-            elif event.code == ecodes.ABS_THROTTLE:
-                event.code = ecodes.ABS_Y
-        elif self.usb_id in [wid.TM_T80H]:
-            if event.code == ecodes.ABS_Y:
-                event.code = ecodes.ABS_Z
-            elif event.code == ecodes.ABS_Z:
-                event.code = ecodes.ABS_RZ
-        elif self.vendor_id == wid.VENDOR_FANATEC and event.code in [ecodes.ABS_Y, ecodes.ABS_Z, ecodes.ABS_RZ]:
-            event.value = int(event.value + 32768 / 257)
-        elif self.usb_id in [wid.LG_GPRO_PS, wid.LG_GPRO_XBOX]:
-            if event.code in [ecodes.ABS_RX, ecodes.ABS_RY, ecodes.ABS_RZ]:
-                event.value = int(255 - event.value / 257)
-                if event.code == ecodes.ABS_RX:
-                    event.code = ecodes.ABS_Z
-                elif event.code == ecodes.ABS_RY:
-                    event.code = ecodes.ABS_RZ
-                elif event.code == ecodes.ABS_RZ:
-                    event.code = ecodes.ABS_Y
-        elif self.usb_id == wid.LG_G923X:
-            if event.code == ecodes.ABS_Y:
-                event.code = ecodes.ABS_Z
-            elif event.code == ecodes.ABS_RZ:
-                event.code = ecodes.ABS_Y
-            elif event.code == ecodes.ABS_Z:
-                event.code = ecodes.ABS_RZ
 
         return event
 
@@ -550,7 +495,7 @@ class Device:
 
         if self.hori_wheel_axis is None:
             abs_codes = [code for code, _ in self.get_capabilities().get(ecodes.EV_ABS, [])]
-            self.hori_wheel_axis = ecodes.ABS_WHEEL if ecodes.ABS_WHEEL in abs_codes else ecodes.ABS_X
+            self.hori_wheel_axis = ecodes.ABS_Z if ecodes.ABS_Z in abs_codes else ecodes.ABS_Z
 
         if self.hori_wheel_axis == ecodes.ABS_WHEEL:
             mapping = {
