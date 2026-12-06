@@ -18,8 +18,8 @@ msgstr ""
 "X-Generator: Poedit 2.4.2\n"
 
 #: oversteer/application.py:23
-msgid "Oversteer - Steering Wheel Manager"
-msgstr "Oversteer - Configurador de volants"
+msgid "Hori Control Systems Manager - Steering Wheel Manager"
+msgstr "Hori Control Systems Manager - Configurador de volants"
 
 #: oversteer/application.py:24
 msgid "Run as command's companion"
@@ -136,6 +136,14 @@ msgstr "Pulsa el botó per a 540°"
 #: oversteer/gui.py:31
 msgid "Press button to set 900°"
 msgstr "Pulsa el botó per a 900°"
+
+#: oversteer/gui.py:30
+msgid "Press button to set 1440°"
+msgstr "Pulsa el botó per a 1440°"
+
+#: oversteer/gui.py:31
+msgid "Press button to set 1800°"
+msgstr "Pulsa el botó per a 1800°"
 
 #: oversteer/gui.py:32
 msgid "Press button for +10°"
@@ -306,12 +314,12 @@ msgid "Preferences"
 msgstr "Preferències"
 
 #: oversteer/main.ui:66
-msgid "About Oversteer"
-msgstr "Sobre Oversteer"
+msgid "About Hori Control Systems Manager"
+msgstr "Sobre Hori Control Systems Manager"
 
-#: oversteer/main.ui:234 data/io.github.berarma.Oversteer.desktop.in:3
-msgid "Oversteer"
-msgstr "Oversteer"
+#: oversteer/main.ui:234 data/io.github.berarma.Hori Control Systems Manager.desktop.in:3
+msgid "Hori Control Systems Manager"
+msgstr "Hori Control Systems Manager"
 
 #: oversteer/main.ui:291
 msgid "Speed test"
@@ -748,8 +756,8 @@ msgid "Re-scan wheel devices and update window."
 msgstr "Torna a buscar dispositius que siguen volants i actualisa la finestra."
 
 #: oversteer/main.ui:3403
-msgid "Oversteer preferences"
-msgstr "Preferències d'Oversteer"
+msgid "Hori Control Systems Manager preferences"
+msgstr "Preferències d'Hori Control Systems Manager"
 
 #: oversteer/main.ui:3433
 msgid ""
@@ -904,16 +912,16 @@ msgstr "SNR estimat = {:.0f} dB"
 msgid "Min. force level = {:.1f} %"
 msgstr "Nivell mín. força = {:.1f} %"
 
-#: data/io.github.berarma.Oversteer.desktop.in:4
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:4
 msgid "Steering Wheel Manager"
 msgstr "Configurador de volants"
 
-#: data/io.github.berarma.Oversteer.desktop.in:12
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:12
 msgid "game;racing;cars;wheels"
 msgstr "jocs;carreres;coches;volants"
 
-#~ msgid "io.github.berarma.Oversteer"
-#~ msgstr "io.github.berarma.Oversteer"
+#~ msgid "io.github.berarma.Hori Control Systems Manager"
+#~ msgstr "io.github.berarma.Hori Control Systems Manager"
 
 #~ msgid "Activation Switch"
 #~ msgstr "Botó d'activació"

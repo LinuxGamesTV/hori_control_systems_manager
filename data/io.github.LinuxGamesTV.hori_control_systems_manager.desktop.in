@@ -1,11 +1,11 @@
 [Desktop Entry]
 Name=Hori Cotrol Syystems Manager
 Comment=Steering Wheel Manager
-Exec=@bindir@/hori
+Exec=@bindir@/hori_control_systems_manager
 Terminal=false
 Type=Application
 StartupNotify=true
-StartupWMClass=hori
-Icon=io.github.berarma.Oversteer
+StartupWMClass=hori_control_systems_manager
+Icon=io.github.LinuxGamesTV.hori_control_systems_manager
 Categories=Game;Utility;
-Keywords=game;trucks;bus;cars;wheels
+Keywords=game;simulator;trucks;bus;cars;wheels

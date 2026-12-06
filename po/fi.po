@@ -20,8 +20,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: oversteer/application.py:23
-msgid "Oversteer - Steering Wheel Manager"
-msgstr "Oversteer - Rattimanageri"
+msgid "Hori Control Systems Manager - Steering Wheel Manager"
+msgstr "Hori Control Systems Manager - Rattimanageri"
 
 #: oversteer/application.py:24
 msgid "Run as command's companion"
@@ -40,8 +40,8 @@ msgid "set the compatibility mode"
 msgstr "aseta yhteensopivuustila"
 
 #: oversteer/application.py:28
-msgid "set the rotation range [40-900]"
-msgstr "aseta pyörimiskulma [40-900]"
+msgid "set the rotation range [40-1800]"
+msgstr "aseta pyörimiskulma [40-1800]"
 
 #: oversteer/application.py:29
 msgid "combine pedals [0-2]"
@@ -308,12 +308,12 @@ msgid "Preferences"
 msgstr "Asetukset"
 
 #: oversteer/main.ui:66
-msgid "About Oversteer"
+msgid "About Hori Control Systems Manager"
 msgstr "Tietoja"
 
-#: oversteer/main.ui:234 data/io.github.berarma.Oversteer.desktop.in:3
-msgid "Oversteer"
-msgstr "Oversteer"
+#: oversteer/main.ui:234 data/io.github.berarma.Hori Control Systems Manager.desktop.in:3
+msgid "Hori Control Systems Manager"
+msgstr "Hori Control Systems Manager"
 
 #: oversteer/main.ui:291
 msgid "Speed test"
@@ -748,8 +748,8 @@ msgid "Re-scan wheel devices and update window."
 msgstr "Etsi ratteja ja päivitä ikkuna."
 
 #: oversteer/main.ui:3403
-msgid "Oversteer preferences"
-msgstr "Oversteer asetukset"
+msgid "Hori Control Systems Manager preferences"
+msgstr "Hori Control Systems Manager asetukset"
 
 #: oversteer/main.ui:3433
 msgid ""
@@ -902,10 +902,10 @@ msgstr "Arvioitu SNR = {:.0f} dB"
 msgid "Min. force level = {:.1f} %"
 msgstr "Pienin voimataso = {:.1f} %"
 
-#: data/io.github.berarma.Oversteer.desktop.in:4
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:4
 msgid "Steering Wheel Manager"
 msgstr "Rattimanageri"
 
-#: data/io.github.berarma.Oversteer.desktop.in:12
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:12
 msgid "game;racing;cars;wheels"
 msgstr "peli;ajo;autot;ratit"

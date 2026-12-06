@@ -19,8 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: oversteer/application.py:23
-msgid "Oversteer - Steering Wheel Manager"
-msgstr "Oversteer - Direksiyon Yöneticisi"
+msgid "Hori Control Systems Manager - Steering Wheel Manager"
+msgstr "Hori Control Systems Manager - Direksiyon Yöneticisi"
 
 #: oversteer/application.py:24
 msgid "Run as command's companion"
@@ -308,12 +308,12 @@ msgid "Preferences"
 msgstr "Seçenekler"
 
 #: oversteer/main.ui:66
-msgid "About Oversteer"
-msgstr "Oversteer Hakkında"
+msgid "About Hori Control Systems Manager"
+msgstr "Hori Control Systems Manager Hakkında"
 
-#: oversteer/main.ui:234 data/io.github.berarma.Oversteer.desktop.in:3
-msgid "Oversteer"
-msgstr "Oversteer"
+#: oversteer/main.ui:234 data/io.github.berarma.Hori Control Systems Manager.desktop.in:3
+msgid "Hori Control Systems Manager"
+msgstr "Hori Control Systems Manager"
 
 #: oversteer/main.ui:291
 msgid "Speed test"
@@ -749,8 +749,8 @@ msgid "Re-scan wheel devices and update window."
 msgstr "Direksiyon cihazların yeniden tara ve pencereyi güncelle."
 
 #: oversteer/main.ui:3403
-msgid "Oversteer preferences"
-msgstr "Oversteer tercihleri"
+msgid "Hori Control Systems Manager preferences"
+msgstr "Hori Control Systems Manager tercihleri"
 
 #: oversteer/main.ui:3433
 msgid ""
@@ -904,16 +904,16 @@ msgstr "Tahimini SNR = {:.0f} dB"
 msgid "Min. force level = {:.1f} %"
 msgstr "Min. güç seviyesi = {:.1f} %"
 
-#: data/io.github.berarma.Oversteer.desktop.in:4
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:4
 msgid "Steering Wheel Manager"
 msgstr "Direksiyon Yöneticisi"
 
-#: data/io.github.berarma.Oversteer.desktop.in:12
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:12
 msgid "game;racing;cars;wheels"
 msgstr "oyun;yarış;arabalar;direksiyonlar"
 
-#~ msgid "io.github.berarma.Oversteer"
-#~ msgstr "io.github.berarma.Oversteer"
+#~ msgid "io.github.berarma.Hori Control Systems Manager"
+#~ msgstr "io.github.berarma.Hori Control Systems Manager"
 
 #~ msgid "Angular velocity"
 #~ msgstr "Velocidad angular"
@@ -932,6 +932,12 @@ msgstr "oyun;yarış;arabalar;direksiyonlar"
 
 #~ msgid "Set 900º"
 #~ msgstr "Cambia 900º"
+
+#~ msgid "Set 1440º"
+#~ msgstr "Cambia a 1440º"
+
+#~ msgid "Set 1800º"
+#~ msgstr "Cambia 1800º"
 
 #~ msgid "+10º"
 #~ msgstr "+10º"
@@ -1047,8 +1053,8 @@ msgstr "oyun;yarış;arabalar;direksiyonlar"
 #~ msgid "Allow user access"
 #~ msgstr "Permitir acceso al usuario"
 
-#~ msgid "Oversteer allows configuration of supported steering wheels."
-#~ msgstr "Oversteer permite configurar los volantes soportados."
+#~ msgid "Hori Control Systems Manager allows configuration of supported steering wheels."
+#~ msgstr "Hori Control Systems Manager permite configurar los volantes soportados."
 
 #~ msgid "List devices"
 #~ msgstr "Lista dispositivos"

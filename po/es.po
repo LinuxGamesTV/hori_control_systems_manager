@@ -19,8 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: oversteer/application.py:23
-msgid "Oversteer - Steering Wheel Manager"
-msgstr "Oversteer - Configurador de volantes"
+msgid "Hori Control Systems Manager - Steering Wheel Manager"
+msgstr "Hori Control Systems Manager - Configurador de volantes"
 
 #: oversteer/application.py:24
 msgid "Run as command's companion"
@@ -31,7 +31,7 @@ msgid "Device path"
 msgstr "Ruta del dispositivo"
 
 #: oversteer/application.py:26
-msgid "list connected devices"
+msgid "list connected devices"0
 msgstr "lista dispositivo conectados"
 
 #: oversteer/application.py:27
@@ -137,6 +137,14 @@ msgstr "Pulsa el botón para 540°"
 #: oversteer/gui.py:31
 msgid "Press button to set 900°"
 msgstr "Pulsa el botón para 900°"
+
+#: oversteer/gui.py:30
+msgid "Press button to set 1440°"
+msgstr "Pulsa el botón para 1440°"
+
+#: oversteer/gui.py:31
+msgid "Press button to set 1800°"
+msgstr "Pulsa el botón para 1800°"
 
 #: oversteer/gui.py:32
 msgid "Press button for +10°"
@@ -308,12 +316,12 @@ msgid "Preferences"
 msgstr "Preferencias"
 
 #: oversteer/main.ui:66
-msgid "About Oversteer"
-msgstr "Acerca de Oversteer"
+msgid "About Hori Control Systems Manager"
+msgstr "Acerca de Hori Control Systems Manager"
 
-#: oversteer/main.ui:234 data/io.github.berarma.Oversteer.desktop.in:3
-msgid "Oversteer"
-msgstr "Oversteer"
+#: oversteer/main.ui:234 data/io.github.berarma.Hori Control Systems Manager.desktop.in:3
+msgid "Hori Control Systems Manager"
+msgstr "Hori Control Systems Manager"
 
 #: oversteer/main.ui:291
 msgid "Speed test"
@@ -756,8 +764,8 @@ msgid "Re-scan wheel devices and update window."
 msgstr "Vuelve a buscar dispositivos que sean volantes y actualiza la ventana."
 
 #: oversteer/main.ui:3403
-msgid "Oversteer preferences"
-msgstr "Preferencias de Oversteer"
+msgid "Hori Control Systems Manager preferences"
+msgstr "Preferencias de Hori Control Systems Manager"
 
 #: oversteer/main.ui:3433
 msgid ""
@@ -910,16 +918,16 @@ msgstr "SNR estimado = {:.0f} dB"
 msgid "Min. force level = {:.1f} %"
 msgstr "Nivel de fuerza mín. = {:.1f} %"
 
-#: data/io.github.berarma.Oversteer.desktop.in:4
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:4
 msgid "Steering Wheel Manager"
 msgstr "Configurador de volantes"
 
-#: data/io.github.berarma.Oversteer.desktop.in:12
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:12
 msgid "game;racing;cars;wheels"
 msgstr "juego;carreras;coches;volantes"
 
-#~ msgid "io.github.berarma.Oversteer"
-#~ msgstr "io.github.berarma.Oversteer"
+#~ msgid "io.github.berarma.Hori Control Systems Manager"
+#~ msgstr "io.github.berarma.Hori Control Systems Manager"
 
 #~ msgid "Angular velocity"
 #~ msgstr "Velocidad angular"
@@ -1053,8 +1061,8 @@ msgstr "juego;carreras;coches;volantes"
 #~ msgid "Allow user access"
 #~ msgstr "Permitir acceso al usuario"
 
-#~ msgid "Oversteer allows configuration of supported steering wheels."
-#~ msgstr "Oversteer permite configurar los volantes soportados."
+#~ msgid "Hori Control Systems Manager allows configuration of supported steering wheels."
+#~ msgstr "Hori Control Systems Manager permite configurar los volantes soportados."
 
 #~ msgid "List devices"
 #~ msgstr "Lista dispositivos"

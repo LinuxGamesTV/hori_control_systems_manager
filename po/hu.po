@@ -19,8 +19,8 @@ msgstr ""
 "X-Generator: Poedit 3.0.1\n"
 
 #: oversteer/application.py:26
-msgid "Oversteer - Steering Wheel Manager"
-msgstr "Oversteer - Kormánykerék-kezelő"
+msgid "Hori Control Systems Manager - Steering Wheel Manager"
+msgstr "Hori Control Systems Manager - Kormánykerék-kezelő"
 
 #: oversteer/application.py:27
 msgid "Run as command's companion"
@@ -313,12 +313,12 @@ msgid "Preferences"
 msgstr "Beállítások"
 
 #: oversteer/main.ui:66
-msgid "About Oversteer"
-msgstr "Az Oversteer névjegye"
+msgid "About Hori Control Systems Manager"
+msgstr "Az Hori Control Systems Manager névjegye"
 
-#: oversteer/main.ui:234 data/io.github.berarma.Oversteer.desktop.in:3
-msgid "Oversteer"
-msgstr "Oversteer"
+#: oversteer/main.ui:234 data/io.github.berarma.Hori Control Systems Manager.desktop.in:3
+msgid "Hori Control Systems Manager"
+msgstr "Hori Control Systems Manager"
 
 #: oversteer/main.ui:291
 msgid "Speed test"
@@ -761,8 +761,8 @@ msgstr ""
 "A kormány típusú eszközök eszközök ismételt keresése és az ablak frissítése."
 
 #: oversteer/main.ui:3524
-msgid "Oversteer preferences"
-msgstr "Oversteer beállítások"
+msgid "Hori Control Systems Manager preferences"
+msgstr "Hori Control Systems Manager beállítások"
 
 #: oversteer/main.ui:3554
 msgid ""
@@ -918,13 +918,13 @@ msgstr "Becsült jel-zaj viszony = {:.0f} dB"
 msgid "Min. force level = {:.1f} %"
 msgstr "Minimális erőszint = {:.1f} %"
 
-#: data/io.github.berarma.Oversteer.desktop.in:4
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:4
 msgid "Steering Wheel Manager"
 msgstr "Kormánykerék-kezelő"
 
-#: data/io.github.berarma.Oversteer.desktop.in:12
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:12
 msgid "game;racing;cars;wheels"
 msgstr "game;racing;cars;wheels;játék;verseny;autók;kormánykerék"
 
-#~ msgid "io.github.berarma.Oversteer"
-#~ msgstr "io.github.berarma.Oversteer"
+#~ msgid "io.github.berarma.Hori Control Systems Manager"
+#~ msgstr "io.github.berarma.Hori Control Systems Manager"

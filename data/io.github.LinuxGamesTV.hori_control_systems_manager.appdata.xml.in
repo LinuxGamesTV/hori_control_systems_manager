@@ -2,11 +2,11 @@
 <component type="desktop-application">
   <id>io.github.LinuxGamesTV.hori_control_systems_manager</id>
     <replaces>
-      <id>de.linuxgamestv.Hori</id>
+      <id>de.linuxgamestv.hori_control_systems_manager</id>
     </replaces>
   <launchable type="desktop-id">io.github.LinuxGamesTV.hori_control_systems_manager.desktop</launchable>
-  <name>Oversteer</name>
-  <summary>A steering wheel manager</summary>
+  <name>Hori Control Systems Manager</name>
+  <summary>A steering wheel manager for Hori wheels</summary>
   <developer id="io.github.LinuxGamesTV">
     <name>Peter Stein</name>
   </developer>

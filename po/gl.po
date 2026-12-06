@@ -19,8 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: oversteer/application.py:23
-msgid "Oversteer - Steering Wheel Manager"
-msgstr "Oversteer - Configurador de Volantes"
+msgid "Hori Control Systems Manager - Steering Wheel Manager"
+msgstr "Hori Control Systems Manager - Configurador de Volantes"
 
 #: oversteer/application.py:24
 msgid "Run as command's companion"
@@ -307,12 +307,12 @@ msgid "Preferences"
 msgstr "Preferencias"
 
 #: oversteer/main.ui:66
-msgid "About Oversteer"
-msgstr "Sobre Oversteer"
+msgid "About Hori Control Systems Manager"
+msgstr "Sobre Hori Control Systems Manager"
 
-#: oversteer/main.ui:234 data/io.github.berarma.Oversteer.desktop.in:3
-msgid "Oversteer"
-msgstr "Oversteer"
+#: oversteer/main.ui:234 data/io.github.berarma.Hori Control Systems Manager.desktop.in:3
+msgid "Hori Control Systems Manager"
+msgstr "Hori Control Systems Manager"
 
 #: oversteer/main.ui:291
 msgid "Speed test"
@@ -749,8 +749,8 @@ msgid "Re-scan wheel devices and update window."
 msgstr "Re-escanea dispositivos de volante e actualiza a xanela."
 
 #: oversteer/main.ui:3403
-msgid "Oversteer preferences"
-msgstr "Preferencias de Oversteer"
+msgid "Hori Control Systems Manager preferences"
+msgstr "Preferencias de Hori Control Systems Manager"
 
 #: oversteer/main.ui:3433
 msgid ""
@@ -905,16 +905,16 @@ msgstr "SNR estimada = {:.0f} dB"
 msgid "Min. force level = {:.1f} %"
 msgstr "Nivel de forza min. = {:.1f} %"
 
-#: data/io.github.berarma.Oversteer.desktop.in:4
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:4
 msgid "Steering Wheel Manager"
 msgstr "Configurador de Volantes"
 
-#: data/io.github.berarma.Oversteer.desktop.in:12
+#: data/io.github.berarma.Hori Control Systems Manager.desktop.in:12
 msgid "game;racing;cars;wheels"
 msgstr "xogo;carreiras;coches;volantes"
 
-#~ msgid "io.github.berarma.Oversteer"
-#~ msgstr "io.github.berarma.Oversteer"
+#~ msgid "io.github.berarma.Hori Control Systems Manager"
+#~ msgstr "io.github.berarma.Hori Control Systems Manager"
 
 #~ msgid "Activation Switch"
 #~ msgstr "Interruptor de activación"

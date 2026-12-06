@@ -25,10 +25,14 @@ class Gui:
 
     button_labels = [
         _("Press toggle button/s"),
+        _("Press button to set 180°"),
         _("Press button to set 270°"),
         _("Press button to set 360°"),
         _("Press button to set 540°"),
         _("Press button to set 900°"),
+        _("Press button to set 1080°"),
+        _("Press button to set 1440°"),
+        _("Press button to set 1800°"),
         _("Press button for +10°"),
         _("Press button for -10°"),
         _("Press button for +90°"),
@@ -348,20 +352,28 @@ class Gui:
         if self.model.get_use_buttons():
             if self.grab_input and self.pressed_button_count == 0 and value == 1:
                 if button == self.button_config[1]:
-                    self.ui.safe_call(self.ui.set_range, 270)
+                    self.ui.safe_call(self.ui.set_range, 180)
                 if button == self.button_config[2]:
-                    self.ui.safe_call(self.ui.set_range, 360)
+                    self.ui.safe_call(self.ui.set_range, 270)
                 if button == self.button_config[3]:
-                    self.ui.safe_call(self.ui.set_range, 540)
+                    self.ui.safe_call(self.ui.set_range, 360)
                 if button == self.button_config[4]:
-                    self.ui.safe_call(self.ui.set_range, 900)
+                    self.ui.safe_call(self.ui.set_range, 540)
                 if button == self.button_config[5]:
-                    self.ui.safe_call(self.add_range, 10)
+                    self.ui.safe_call(self.ui.set_range, 900)
                 if button == self.button_config[6]:
-                    self.ui.safe_call(self.add_range, -10)
+                    self.ui.safe_call(self.ui.set_range, 1080)
                 if button == self.button_config[7]:
-                    self.ui.safe_call(self.add_range, 90)
+                    self.ui.safe_call(self.ui.set_range, 1440)
                 if button == self.button_config[8]:
+                    self.ui.safe_call(self.ui.set_range, 1800)
+                if button == self.button_config[9]:
+                    self.ui.safe_call(self.add_range, 10)
+                if button == self.button_config[10]:
+                    self.ui.safe_call(self.add_range, -10)
+                if button == self.button_config[11]:
+                    self.ui.safe_call(self.add_range, 90)
+                if button == self.button_config[12]:
                     self.ui.safe_call(self.add_range, -90)
             if button in self.button_config[0]:
                 if value == 1:
