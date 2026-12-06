@@ -31,7 +31,7 @@ msgid "Device path"
 msgstr "Ruta del dispositivo"
 
 #: oversteer/application.py:26
-msgid "list connected devices"0
+msgid "list connected devices"
 msgstr "lista dispositivo conectados"
 
 #: oversteer/application.py:27
