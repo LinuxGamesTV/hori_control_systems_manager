@@ -5,12 +5,12 @@
 </p>
 
 
-[_Hori Cotrol Syystems Manager_](https://github.com/LinuxGamesTV/hori_control_systems_manager) manages Hori steering wheels on
+[_Hori Control Systems Manager_](https://github.com/LinuxGamesTV/hori_control_systems_manager) manages Hori steering wheels on
 Linux using the features provided by the loaded modules (based on [_Oversteer_](https://github.com/berarma/oversteer)). It doesn't provide
 hardware support, you'll still need this driver module that enables the hardware
-on Linux: [_Hori Control Syystems Kernel Moddule_](https://github.com/LinuxGamesTV/hori_control_systems).
+on Linux: [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems).
 
-The Hori Force Feedback Truck Control System will not work ad won't have FFB without specific drivers [_Hori Control Syystems Kernel Moddule_](https://github.com/LinuxGamesTV/hori_control_systems) that support
+The Hori Force Feedback Truck Control System will not work ad won't have FFB without specific drivers [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems) that support
 that feature.
 
 I can test only on a Hori Force Feedback Truck Control System. Please, report your
@@ -34,14 +34,14 @@ default in-kernel module:
 - Hori Force Feedback Truck Control System
 
 Wheels using the Hori Control Systems Kernel Module can get improved
-support using [_Hori Control Syystems Kernel Moddule_](https://github.com/LinuxGamesTV/hori_control_systems), with more
+support using [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems), with more
 effects and features. Some games won't have full FFB without it.
 
 The following wheels will need custom driver modules for FFB support.
 These drivers are still being worked on. **(I'm NOT claiming they will fully
 work. Please, check the related projects for more information.)**:
 
-- Hori Force Feedback Truck Control System for PC with [_Hori Control Syystems Kernel Moddule_](https://github.com/LinuxGamesTV/hori_control_systems).
+- Hori Force Feedback Truck Control System for PC with [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems).
 
 These wheels are recognized but don't have driver support (Force Feedback and
 other features won't work):
@@ -139,7 +139,7 @@ equivalent packages.
 
 Accessing the wheel settings requires some permissions.
 
-**_Oversteer_ will automatically install udev rules to grant these permissions
+**_Hori Cotrol Syystems Manager_ will automatically install udev rules to grant these permissions
 to any user in the system after a reboot.**
 
 By default, the udev rules will be installed at
@@ -158,7 +158,7 @@ The installed udev rules files will have these names:
 
 #### Build and install
 
-Start by downloading `Hori Cotrol Syystems Manager` and change your working directory to it. It
+Start by downloading `Hori Control Systems Manager` and change your working directory to it. It
 could be a release package or the master branch.
 
 ```
@@ -200,7 +200,7 @@ instructions for the new version.
 
 ## Using it
 
-_Hori Cotrol Syystems Manager_ can be launched as any desktop application. It doesn't need to
+_Hori Control Systems Manager_ can be launched as any desktop application. It doesn't need to
 be running for the settings to remain changed, but some features require
 it.
 
@@ -212,7 +212,7 @@ Leillo1975 has kindly created a [video explaining the basics of Oversteer
 
 ### Using it as a companion app to your games
 
-You can configure game launchers to run _Hori Cotrol Syystems Manager_ and load a profile or change
+You can configure game launchers to run _Hori Control Systems Manager_ and load a profile or change
 settings so that it automatically configures the wheel when the game runs. When
 the game exits the app will close too. Please, refer to the command line help
 for more info.
