@@ -4,9 +4,6 @@
   <img src="data/hori_control_system_manager-readme.png">
 </p>
 
-<a href="https://repology.org/project/unit/versions">
-    <img src="https://repology.org/badge/vertical-allrepos/oversteer.svg" alt="Packaging status" align="right" style="margin-left:2em;">
-</a>
 
 [_Hori Cotrol Syystems Manager_](https://github.com/LinuxGamesTV/hori_control_systems_manager) manages Hori steering wheels on
 Linux using the features provided by the loaded modules (based on [_Oversteer_](https://github.com/berarma/oversteer)). It doesn't provide
