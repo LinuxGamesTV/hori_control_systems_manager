@@ -121,19 +121,19 @@ Install all dependencies on Debian systems with the following command:
 
 `sudo apt install git python3 python3-distutils python3-gi python3-gi-cairo
 python3-pyudev python3-xdg python3-evdev gettext meson appstream-util
-desktop-file-utils python3-matplotlib python3-scipy`
+desktop-file-utils python3-matplotlib python3-scipy python313-pyusb`
 
 Install all dependencies on Fedora systems with the following command:
 
 `sudo dnf install git python3 python3-distutils-extra python3-gobject
 python3-pyudev python3-pyxdg python3-evdev gettext meson appstream
-desktop-file-utils python3-matplotlib-gtk3 python3-scipy libappstream-glib`
+desktop-file-utils python3-matplotlib-gtk3 python3-scipy libappstream-glib python313-pyusb`
 
 Install all dependencies on OpenSUSE systems with the following command:
 
 `sudo zypper in git python3 python3-distutils-extra python3-gobject
 python3-pyudev python3-pyxdg python3-evdev meson AppStream desktop-file-utils
-python3-matplotlib-gtk3 python3-scipy gettext-tools`
+python3-matplotlib-gtk3 python3-scipy gettext-tools python313-pyusb`
 
 For other distributions, use your package manager to find and install the
 equivalent packages.
@@ -157,18 +157,16 @@ you're experiencing issues with permissions.
 
 The installed udev rules files will have these names:
 
-- `99-fanatec-wheel-perms.rules`
-- `99-logitech-wheel-perms.rules`
-- `99-thrustmaster-wheel-perms.rules`
+- `99-hori-wheel.rules`
 
 #### Build and install
 
-Start by downloading `Oversteer` and change your working directory to it. It
+Start by downloading `Hori Cotrol Syystems Manager` and change your working directory to it. It
 could be a release package or the master branch.
 
 ```
-git clone https://github.com/berarma/oversteer.git
-cd oversteer
+git clone https://github.com/LinuxGamesTV/hori_control_systems_manager.git
+cd hori_control_systems_manager
 ```
 
 Prepare build system:
@@ -205,19 +203,19 @@ instructions for the new version.
 
 ## Using it
 
-_Oversteer_ can be launched as any desktop application. It doesn't need to
+_Hori Cotrol Syystems Manager_ can be launched as any desktop application. It doesn't need to
 be running for the settings to remain changed, but some features require
 it.
 
 It can also be used from the console to change wheel settings. Run
-`oversteer --help` to see the command line help.
+`hori_control_systems_manager --help` to see the command line help.
 
 Leillo1975 has kindly created a [video explaining the basics of Oversteer
 (Spanish)](https://www.youtube.com/watch?v=WdIV1FOkFsw).
 
 ### Using it as a companion app to your games
 
-You can configure game launchers to run _Oversteer_ and load a profile or change
+You can configure game launchers to run _Hori Cotrol Syystems Manager_ and load a profile or change
 settings so that it automatically configures the wheel when the game runs. When
 the game exits the app will close too. Please, refer to the command line help
 for more info.
@@ -227,22 +225,18 @@ each time. This can be done from the command line or from a setting in the UI.
 
 An example that would work for any Steam game would be:
 
-`oversteer -p myprofile -g "%command%"`
+`hori_control_systems_manager -p myprofile -g "%command%"`
 
 ## Known issues
-
-- Most drivers don't support Global Gain and Autocenter settings, only
-  `new-lg4ff` for now. The Linux API is used instead when they aren't
-  available. If this happens, Oversteer has to reset their values everytime it
-  starts. Also, games will be able to override these settings.
+Firmware Updater is not finished yet, i need a Wireshark + usbmon .pcap file from an Updateprocess
 
 ## Updating translations (for translators)
 
 From the project root directory:
 
 ```shell
-ninja oversteer-pot
-ninja oversteer-update-po
+ninja hori_control_systems_manager-pot
+ninja hori_control_systems_manager-update-po
 ```
 
 ## Contributing
