@@ -7,6 +7,8 @@ import os
 from .gtk_handlers import GtkHandlers
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk, GLib
+from .hori_tcs_keymap_gui import HoriKeymapTab
+from .hori_tcs_gui import HoriFirmwareTab
 
 class GtkUi:
 
@@ -16,6 +18,7 @@ class GtkUi:
         self.ffbmeter_timer = False
         self.current_test_canvas = None
         self.current_test_toolbar = None
+        self.is_shifter_mode = False
 
         Gdk.init(argv)
         style_provider = Gtk.CssProvider()
@@ -31,6 +34,7 @@ class GtkUi:
         self.builder.add_from_file(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'main.ui'))
 
         self._set_builder_objects()
+        self._extend_wheel_buttons()
 
         self._set_markers()
 
@@ -52,6 +56,150 @@ class GtkUi:
         self.set_range_overlay('never')
         self.disable_save_profile()
 
+    def _get_active_device_info(self):
+        """Liest sicher ID und Anzeigename des aktuell ausgewählten Geräts aus dem Gtk.ComboBox-Model."""
+        model = self.device_combobox.get_model()
+        if model is None:
+            return '', ''
+        tree_iter = self.device_combobox.get_active_iter()
+        if tree_iter is None:
+            return '', ''
+        dev_id = str(model[tree_iter][0] or '')
+        dev_name = str(model[tree_iter][1] or '')
+        return dev_id, dev_name
+
+    def _make_overlay_button_bar(self, label_text):
+        """Erstellt eine Button-Anzeige im exakten GtkOverlay-Stil von main.ui (B30..B53 / B1..B43)."""
+        overlay = Gtk.Overlay()
+        overlay.set_visible(True)
+
+        level_bar = Gtk.LevelBar()
+        level_bar.set_min_value(0.0)
+        level_bar.set_max_value(1.0)
+        level_bar.set_value(0.0)
+        level_bar.set_size_request(-1, 36)
+        level_bar.set_hexpand(True)
+        level_bar.set_visible(True)
+
+        lbl = Gtk.Label(label=label_text)
+        lbl.set_visible(True)
+
+        overlay.add(level_bar)
+        overlay.add_overlay(lbl)
+        overlay.show_all()
+        return overlay, level_bar
+
+    def _extend_wheel_buttons(self):
+        """Erweitert die 30 Standard-Buttons (B0..B29) im Wheel-Controls-Tab auf alle 54 Buttons (B0..B53)."""
+        self.btn_input = [None] * 54
+        for i in range(30):
+            self.btn_input[i] = self.builder.get_object('btn' + str(i) + '_input')
+
+        if self.btn_input[29] is None:
+            return
+
+        # btn29_input sitzt in einem GtkOverlay, dessen Parent eine horizontale Gtk.Box ist,
+        # die wiederum in einer vertikalen Gtk.Box (den Button-Reihen) liegt.
+        overlay_29 = self.btn_input[29].get_parent()
+        row_box = overlay_29.get_parent() if overlay_29 else None
+        rows_container = row_box.get_parent() if row_box else None
+
+        if isinstance(rows_container, Gtk.Box):
+            current_row = row_box
+            # Erste Reihe (B16..B29 hat 14 Buttons) auf 15 auffüllen (B30)
+            items_in_row = len(current_row.get_children())
+            for i in range(30, 54):
+                if items_in_row >= 15:
+                    current_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+                    current_row.set_homogeneous(True)
+                    current_row.set_visible(True)
+                    rows_container.pack_start(current_row, False, True, 0)
+                    items_in_row = 0
+
+                overlay, level_bar = self._make_overlay_button_bar(f"B{i}")
+                current_row.pack_start(overlay, True, True, 0)
+                self.btn_input[i] = level_bar
+                items_in_row += 1
+
+    def _build_shifter_controls_page(self):
+        """Erstellt einen eigenen Controls-Tab nur für den Shifter (43 Buttons, ohne Achsen/FFB)."""
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        outer.set_border_width(16)
+
+        header = Gtk.Label(xalign=0)
+        header.set_markup("<b>HORI Truck Control System – Shifter Buttons (1–43)</b>")
+        outer.pack_start(header, False, False, 0)
+
+        grid = Gtk.Grid()
+        grid.set_row_spacing(8)
+        grid.set_column_spacing(8)
+        grid.set_column_homogeneous(True)
+
+        self.shifter_btn_input = [None] * 43
+        for i in range(43):
+            row = i // 11
+            col = i % 11
+
+            overlay, level_bar = self._make_overlay_button_bar(f"B{i + 1}")
+            grid.attach(overlay, col, row, 1, 1)
+            self.shifter_btn_input[i] = level_bar
+
+        frame = Gtk.Frame()
+        frame_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        frame_box.set_border_width(12)
+        frame_box.pack_start(grid, False, False, 0)
+        frame.add(frame_box)
+
+        outer.pack_start(frame, False, False, 0)
+        outer.show_all()
+        outer.set_no_show_all(True)
+        outer.hide()
+        return outer
+
+    def set_shifter_mode(self, is_shifter):
+        """Schaltet die sichtbaren Tabs sauber zwischen Wheel (54 Buttons + Achsen/FFB) und Shifter (43 Buttons) um."""
+        self.is_shifter_mode = bool(is_shifter)
+
+        if not hasattr(self, 'shifter_controls_page'):
+            return
+
+        if self.is_shifter_mode:
+            if self.wheel_controls_page is not None:
+                self.wheel_controls_page.hide()
+            if self.ffb_page is not None:
+                self.ffb_page.hide()
+            if hasattr(self, 'device_settings_page') and self.device_settings_page is not None:
+                self.device_settings_page.hide()
+            if self.test_page is not None:
+                self.test_page.hide()
+
+            self.shifter_controls_page.show()
+            page_num = self.main_notebook.page_num(self.shifter_controls_page)
+            if page_num >= 0:
+                self.main_notebook.set_current_page(page_num)
+
+            if hasattr(self, 'keymap_tab') and hasattr(self.keymap_tab, 'sub_notebook'):
+                self.keymap_tab.sub_notebook.set_current_page(1)
+                
+        else:
+            self.shifter_controls_page.hide()
+            if self.wheel_controls_page is not None:
+                self.wheel_controls_page.show()
+            if self.ffb_page is not None:
+                self.ffb_page.show()
+            if hasattr(self, 'device_settings_page') and self.device_settings_page is not None:
+                if any(row.get_visible() for row in self.device_setting_rows.values()):
+                    self.device_settings_page.show()
+            if self.test_page is not None:
+                self.test_page.show()
+
+            wheel_page_num = self.main_notebook.page_num(self.wheel_controls_page)
+            if wheel_page_num >= 0:
+                self.main_notebook.set_current_page(wheel_page_num)
+
+            if hasattr(self, 'keymap_tab') and hasattr(self.keymap_tab, 'sub_notebook'):
+                self.keymap_tab.sub_notebook.set_current_page(0)
+
     def reset_view(self):
         self.new_profile_name_entry.hide()
         self.start_app.hide()
@@ -60,10 +208,13 @@ class GtkUi:
     def start(self):
         handlers = GtkHandlers(self, self.controller)
         self.builder.connect_signals(handlers)
-        self._build_device_settings_page(handlers)        
+        self._build_device_settings_page(handlers)
         self.window.show_all()
         self.reset_view()
         self._set_range_markers(1800)
+
+        active_id, active_text = self._get_active_device_info()
+        self.set_shifter_mode('0186' in active_id or 'SHIFTER' in active_text.upper())
 
     def main(self):
         Gtk.main()
@@ -154,7 +305,6 @@ class GtkUi:
         self.languages_combobox.pack_start(cell_renderer, True)
         self.languages_combobox.add_attribute(cell_renderer, 'text', 1)
         self.languages_combobox.set_id_column(0)
-        model = self.languages_combobox.get_model()
         model = Gtk.ListStore(str, str)
         for pair in languages:
             model.append(pair)
@@ -167,7 +317,11 @@ class GtkUi:
         self.check_permissions.set_state(state)
 
     def set_device_id(self, device_id):
+        if self.device_combobox.get_model() is None:
+            return
         self.device_combobox.set_active_id(device_id)
+        active_id, active_text = self._get_active_device_info()
+        self.set_shifter_mode('0186' in str(device_id or active_id) or 'SHIFTER' in active_text.upper())
 
     def set_devices(self, devices):
         model = self.device_combobox.get_model()
@@ -182,6 +336,8 @@ class GtkUi:
                 model.append(pair)
             if self.device_combobox.get_active() == -1:
                 self.device_combobox.set_active(0)
+            active_id, active_text = self._get_active_device_info()
+            self.set_shifter_mode('0186' in active_id or 'SHIFTER' in active_text.upper())
             self.enable_controls()
         else:
             self.disable_controls()
@@ -189,11 +345,9 @@ class GtkUi:
     def disable_controls(self):
         self.profile_combobox.set_sensitive(False)
         self.test_start_button.set_sensitive(False)
-        self.test_start_button.set_sensitive(False)
 
     def enable_controls(self):
         self.profile_combobox.set_sensitive(True)
-        self.test_start_button.set_sensitive(True)
         self.test_start_button.set_sensitive(True)
 
     def update_profiles_combobox(self):
@@ -234,9 +388,14 @@ class GtkUi:
         self.update_profiles_combobox()
 
     def set_profile(self, profile):
-        self.profile_combobox.set_active_id(profile)
+        if self.profile_combobox.get_model() is not None:
+            self.profile_combobox.set_active_id(profile)
 
     def set_max_range(self, max_range):
+        if not max_range or max_range <= 0:
+            self.set_shifter_mode(True)
+            return
+        self.set_shifter_mode(False)
         self.wheel_range_setup.set_upper(max_range / 10)
         self._set_range_markers(max_range)
 
@@ -329,9 +488,17 @@ class GtkUi:
             self.ff_friction_level.set_value(int(level))
 
     def _build_device_settings_page(self, handlers):
-        # Built in code: the rows are identical and only the wheels whose
-        # driver provides these settings show them.
-        # (name, label, tooltip, min, max)
+        self.wheel_controls_page = self.main_notebook.get_nth_page(0)
+        self.ffb_page = self.main_notebook.get_nth_page(1)
+        self.test_page = self.main_notebook.get_nth_page(2)
+
+        self.shifter_controls_page = self._build_shifter_controls_page()
+        self.main_notebook.insert_page(
+            self.shifter_controls_page,
+            Gtk.Label(label=_("Shifter")),
+            1,
+        )
+
         widgets = [
             ('wheel_deadzone', _("Steering dead zone"),
                 _("Dead zone around the center of the wheel. Stored in the wheel."), -3, 3),
@@ -362,7 +529,7 @@ class GtkUi:
             adjustment = Gtk.Adjustment(value=lower, lower=lower, upper=upper,
                     step_increment=1, page_increment=1)
             scale = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=adjustment)
-            scale.set_size_request(600, -1)
+            scale.set_size_request(800, -1)
             scale.set_valign(Gtk.Align.CENTER)
             scale.set_digits(0)
             scale.set_round_digits(0)
@@ -402,7 +569,13 @@ class GtkUi:
         page.set_no_show_all(True)
         page.hide()
         self.device_settings_page = page
-        self.main_notebook.insert_page(page, Gtk.Label(label=_("Wheel")), 2)
+        self.main_notebook.insert_page(page, Gtk.Label(label=_("Wheel")), 3)
+        self.keymap_tab = HoriKeymapTab()
+        self.keymap_tab.show_all()
+        self.main_notebook.append_page(self.keymap_tab, Gtk.Label(label=_("Keymapper")))
+        self.firmware_tab = HoriFirmwareTab()
+        self.firmware_tab.show_all()
+        self.main_notebook.append_page(self.firmware_tab, Gtk.Label(label=_("Firmware")))
 
     def set_device_setting(self, name, value):
         row = self.device_setting_rows[name]
@@ -411,7 +584,7 @@ class GtkUi:
         else:
             self.device_setting_scales[name].set_value(int(value))
             row.show()
-        if any(row.get_visible() for row in self.device_setting_rows.values()):
+        if not self.is_shifter_mode and any(row.get_visible() for row in self.device_setting_rows.values()):
             self.device_settings_page.show()
         else:
             self.device_settings_page.hide()
@@ -466,13 +639,13 @@ class GtkUi:
             self.steering_right_input.set_value(self._round_input((value - 32768) / 32768, 3))
 
     def set_clutch_input(self, value):
-        self.clutch_input.set_value(self._round_input((255 - value) / 255, 2))
+        self.clutch_input.set_value(self._round_input(value / 65535, 2))
 
     def set_accelerator_input(self, value):
-        self.accelerator_input.set_value(self._round_input((255 - value) / 255, 2))
+        self.accelerator_input.set_value(self._round_input(value / 65535, 2))
 
     def set_brakes_input(self, value):
-        self.brakes_input.set_value(self._round_input((255 - value) / 255, 2))
+        self.brakes_input.set_value(self._round_input(value / 65535, 2))
 
     def set_hatx_input(self, value):
         if value < 0:
@@ -494,7 +667,13 @@ class GtkUi:
         if wait is not None:
             GLib.timeout_add(wait, lambda index=index, value=value: self.set_btn_input(index, value))
         else:
-            self.btn_input[index].set_value(value)
+            if self.is_shifter_mode:
+                if hasattr(self, 'shifter_btn_input') and 0 <= index < len(self.shifter_btn_input):
+                    if self.shifter_btn_input[index] is not None:
+                        self.shifter_btn_input[index].set_value(value)
+            else:
+                if 0 <= index < len(self.btn_input) and self.btn_input[index] is not None:
+                    self.btn_input[index].set_value(value)
         return False
 
     def set_ffbmeter_overlay_visibility(self, state):
@@ -537,7 +716,7 @@ class GtkUi:
             self.overlay_window.hide()
 
     def enable_save_profile(self):
-        if self.profile_combobox.get_active_id() != '':
+        if self.profile_combobox.get_model() is not None and self.profile_combobox.get_active_id() != '':
             self.save_profile_button.set_sensitive(True)
 
     def disable_save_profile(self):
@@ -553,7 +732,7 @@ class GtkUi:
         self.start_app_manually.set_state(state)
 
     def on_test_ready(self):
-        if self.device_combobox.get_active_id() is not None:
+        if self.device_combobox.get_model() is not None and self.device_combobox.get_active_id() is not None:
             self.test_start_button.set_sensitive(True)
         self.test_open_chart_button.set_sensitive(True)
         self.test_export_csv_button.set_sensitive(True)
@@ -805,13 +984,31 @@ class GtkUi:
             self.wheel_range.add_mark(45, Gtk.PositionType.BOTTOM, '450')
         if max_range >= 540:
             self.wheel_range.add_mark(54, Gtk.PositionType.BOTTOM, '540')
+        if max_range >= 630:
+            self.wheel_range.add_mark(63, Gtk.PositionType.BOTTOM, '630')
         if max_range >= 720:
             self.wheel_range.add_mark(72, Gtk.PositionType.BOTTOM, '720')
+        if max_range >= 810:
+            self.wheel_range.add_mark(81, Gtk.PositionType.BOTTOM, '810')
         if max_range >= 900:
             self.wheel_range.add_mark(90, Gtk.PositionType.BOTTOM, '900')
+        if max_range >= 990:
+            self.wheel_range.add_mark(99, Gtk.PositionType.BOTTOM, '990')
         if max_range >= 1080:
             self.wheel_range.add_mark(108, Gtk.PositionType.BOTTOM, '1080')
+        if max_range >= 1170:
+            self.wheel_range.add_mark(117, Gtk.PositionType.BOTTOM, '1170')
+        if max_range >= 1260:
+            self.wheel_range.add_mark(126, Gtk.PositionType.BOTTOM, '1260')
+        if max_range >= 1350:
+            self.wheel_range.add_mark(135, Gtk.PositionType.BOTTOM, '1350')
         if max_range >= 1440:
             self.wheel_range.add_mark(144, Gtk.PositionType.BOTTOM, '1440')
+        if max_range >= 1530:
+            self.wheel_range.add_mark(153, Gtk.PositionType.BOTTOM, '1530')
+        if max_range >= 1620:
+            self.wheel_range.add_mark(162, Gtk.PositionType.BOTTOM, '1620')
+        if max_range >= 1710:
+            self.wheel_range.add_mark(171, Gtk.PositionType.BOTTOM, '1710')
         if max_range >= 1800:
             self.wheel_range.add_mark(180, Gtk.PositionType.BOTTOM, '1800')

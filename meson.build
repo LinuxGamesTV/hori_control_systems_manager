@@ -1,5 +1,5 @@
 project('hori_control_systems_manager',
-  version: '0.0.1',
+  version: '0.0.2',
   meson_version: '>= 0.56.0'
 )
 
@@ -10,7 +10,7 @@ pkgdatadir = join_paths(prefix, get_option('datadir'), meson.project_name())
 py_installation = pymod.find_installation(get_option('python'))
 py_path = py_installation.get_install_dir()
 
-python3_required_modules = ['gi', 'pyudev', 'xdg', 'evdev', 'gettext', 'matplotlib', 'scipy', 'numpy']
+python3_required_modules = ['gi', 'pyudev', 'xdg', 'evdev', 'gettext', 'matplotlib', 'scipy', 'numpy', 'usb']
 foreach p : python3_required_modules
   script = 'import importlib.util; import sys; exit(1) if importlib.util.find_spec(\''+ p +'\') is None else exit(0)'
   if run_command(py_installation, '-c', script, check: true).returncode() != 0

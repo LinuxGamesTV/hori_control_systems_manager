@@ -10,6 +10,11 @@ class DeviceManager:
     def __init__(self):
         self.supported_wheels = {
             wid.HORI_TCS_WHEEL: 1800,
+            wid.HORI_TCS_SHIFTER: 0,
+        }
+        self.supported_buttons = {
+            wid.HORI_TCS_WHEEL: 54,
+            wid.HORI_TCS_SHIFTER: 43,
         }
         self.devices = {}
         self.changed = True
@@ -56,6 +61,10 @@ class DeviceManager:
         self.changed = True
 
     def update_device_list(self, udevice):
+        parent_name = (udevice.parent.properties.get('NAME', '') if udevice.parent else '').strip('"')
+        if 'Keyboard' in parent_name or 'Virtual Mouse' in parent_name:
+            return
+
         id = udevice.device_path
         device_node = udevice.device_node
 
@@ -63,7 +72,7 @@ class DeviceManager:
             return
 
         usb_id = str(udevice.get('ID_VENDOR_ID')) + ':' + str(udevice.get('ID_MODEL_ID'))
-        if not usb_id in self.supported_wheels:
+        if usb_id not in self.supported_wheels:
             return
 
         logging.debug("update_device_list: %s %s", id, device_node)
@@ -86,7 +95,8 @@ class DeviceManager:
             'name': bytes(udevice.get('ID_VENDOR_ENC') + ' ' + udevice.get('ID_MODEL_ENC'),
                           'utf-8').decode('unicode_escape'),
             'max_range': self.supported_wheels[usb_id],
-            })
+            'max_buttons': self.supported_buttons[usb_id],
+        })
 
     def first_device(self):
         if self.devices:

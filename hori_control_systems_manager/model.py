@@ -12,7 +12,6 @@ class Model:
         'range': None,
         'ff_gain': None,
         'autocenter': None,
-        'combine_pedals': None,
         'spring_level': None,
         'damper_level': None,
         'friction_level': None,
@@ -29,7 +28,6 @@ class Model:
         'range': 'integer',
         'ff_gain': 'integer',
         'autocenter': 'integer',
-        'combine_pedals': 'integer',
         'spring_level': 'integer',
         'damper_level': 'integer',
         'friction_level': 'integer',
@@ -81,11 +79,9 @@ class Model:
             'range': self.device.get_range(),
             'ff_gain': self.device.get_ff_gain(),
             'autocenter': self.device.get_autocenter(),
-            'combine_pedals': self.device.get_combine_pedals(),
             'spring_level': self.device.get_spring_level(),
             'damper_level': self.device.get_damper_level(),
             'friction_level': self.device.get_friction_level(),
-            'ffb_leds': self.device.get_ffb_leds(),
             'ffb_overlay': False if self.device.get_peak_ffb_level() is not None else None,
             'range_overlay': 'never' if self.device.get_peak_ffb_level() is not None else None,
             'use_buttons': False if self.device.get_range() is not None else None,
@@ -202,14 +198,6 @@ class Model:
     def get_autocenter(self):
         return self.data['autocenter']
 
-    def set_combine_pedals(self, value):
-        value = int(value)
-        if self.set_if_changed('combine_pedals', value):
-            self.device.set_combine_pedals(value)
-
-    def get_combine_pedals(self):
-        return self.data['combine_pedals']
-
     def set_spring_level(self, value):
         value = int(value)
         if self.set_if_changed('spring_level', value):
@@ -286,8 +274,6 @@ class Model:
             self.device.set_mode(self.data['mode'])
         if self.data['range'] is not None:
             self.device.set_range(self.data['range'])
-        if self.data['combine_pedals'] is not None:
-            self.device.set_combine_pedals(self.data['combine_pedals'])
         if self.data['center_wheel']:
             self.device.center_wheel()
         if self.data['autocenter'] is not None:
@@ -314,7 +300,6 @@ class Model:
         self.ui.set_range(data['range'])
         self.ui.set_ff_gain(data['ff_gain'])
         self.ui.set_autocenter(data['autocenter'])
-        self.ui.set_combine_pedals(data['combine_pedals'])
         self.ui.set_spring_level(data['spring_level'])
         self.ui.set_damper_level(data['damper_level'])
         self.ui.set_friction_level(data['friction_level'])

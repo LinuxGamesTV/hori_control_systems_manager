@@ -66,7 +66,7 @@ class Gui:
         self.performance_chart = None
         self.combined_chart = None
         self.button_setup_step = False
-        self.button_config = [-1] * 9
+        self.button_config = [-1] * 24
         self.button_config[0] = [-1]
         self.pressed_button_count = 0
 
@@ -358,22 +358,44 @@ class Gui:
                 if button == self.button_config[3]:
                     self.ui.safe_call(self.ui.set_range, 360)
                 if button == self.button_config[4]:
-                    self.ui.safe_call(self.ui.set_range, 540)
+                    self.ui.safe_call(self.ui.set_range, 450)
                 if button == self.button_config[5]:
-                    self.ui.safe_call(self.ui.set_range, 900)
+                    self.ui.safe_call(self.ui.set_range, 540)
                 if button == self.button_config[6]:
-                    self.ui.safe_call(self.ui.set_range, 1080)
+                    self.ui.safe_call(self.ui.set_range, 630)
                 if button == self.button_config[7]:
-                    self.ui.safe_call(self.ui.set_range, 1440)
+                    self.ui.safe_call(self.ui.set_range, 720)
                 if button == self.button_config[8]:
-                    self.ui.safe_call(self.ui.set_range, 1800)
+                    self.ui.safe_call(self.ui.set_range, 810)
                 if button == self.button_config[9]:
-                    self.ui.safe_call(self.add_range, 10)
+                    self.ui.safe_call(self.ui.set_range, 900)
                 if button == self.button_config[10]:
-                    self.ui.safe_call(self.add_range, -10)
+                    self.ui.safe_call(self.ui.set_range, 990)
                 if button == self.button_config[11]:
-                    self.ui.safe_call(self.add_range, 90)
+                    self.ui.safe_call(self.ui.set_range, 1080)
                 if button == self.button_config[12]:
+                    self.ui.safe_call(self.ui.set_range, 1170)
+                if button == self.button_config[13]:
+                    self.ui.safe_call(self.ui.set_range, 1260)
+                if button == self.button_config[14]:
+                    self.ui.safe_call(self.ui.set_range, 1350)
+                if button == self.button_config[15]:
+                    self.ui.safe_call(self.ui.set_range, 1440)
+                if button == self.button_config[16]:
+                    self.ui.safe_call(self.ui.set_range, 1530)
+                if button == self.button_config[17]:
+                    self.ui.safe_call(self.ui.set_range, 1620)
+                if button == self.button_config[18]:
+                    self.ui.safe_call(self.ui.set_range, 1710)
+                if button == self.button_config[19]:
+                    self.ui.safe_call(self.ui.set_range, 1800)
+                if button == self.button_config[20]:
+                    self.ui.safe_call(self.add_range, 10)
+                if button == self.button_config[21]:
+                    self.ui.safe_call(self.add_range, -10)
+                if button == self.button_config[22]:
+                    self.ui.safe_call(self.add_range, 90)
+                if button == self.button_config[23]:
                     self.ui.safe_call(self.add_range, -90)
             if button in self.button_config[0]:
                 if value == 1:
@@ -419,11 +441,14 @@ class Gui:
                         self.test.append_data(event.timestamp(), event.value)
                     else:
                         self.ui.safe_call(self.ui.set_steering_input, event.value)
-                elif event.code == ecodes.ABS_Z:
+#                elif event.code == ecodes.ABS_Z:
+                elif event.code == ecodes.ABS_THROTTLE:
                     self.ui.safe_call(self.ui.set_accelerator_input, event.value)
-                elif event.code == ecodes.ABS_RZ:
+#                elif event.code == ecodes.ABS_RZ:
+                elif event.code == ecodes.ABS_BRAKE:
                     self.ui.safe_call(self.ui.set_brakes_input, event.value)
-                elif event.code == ecodes.ABS_Y:
+#                elif event.code == ecodes.ABS_Y:
+                elif event.code == ecodes.ABS_RZ:
                     self.ui.safe_call(self.ui.set_clutch_input, event.value)
                 elif event.code == ecodes.ABS_HAT0X:
                     self.ui.safe_call(self.ui.set_hatx_input, event.value)

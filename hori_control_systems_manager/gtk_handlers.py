@@ -141,11 +141,16 @@ class GtkHandlers:
         threading.Thread(target = self.model.set_center_wheel, args = [state], daemon = True).start()
 
     def on_profile_changed(self, combobox):
-        self.controller.load_profile(combobox.get_active_id())
+        profile_name = combobox.get_active_id()
+        self.controller.load_profile(profile_name)
+        if hasattr(self.ui, 'keymap_tab'):
+            self.ui.keymap_tab.load_profile_keymap(profile_name)
 
     def on_save_profile_clicked(self, widget):
         profile_name = self.ui.profile_combobox.get_active_id()
         self.controller.save_profile(profile_name)
+        if hasattr(self.ui, 'keymap_tab'):
+            self.ui.keymap_tab.save_profile_keymap(profile_name)
 
     def on_new_profile_clicked(self, widget):
         self.ui.new_profile_name_entry.set_text('')
@@ -164,6 +169,8 @@ class GtkHandlers:
         profile_name = widget.get_text()
         try:
             self.controller.save_profile(profile_name, True)
+            if hasattr(self.ui, 'keymap_tab'):
+                self.ui.keymap_tab.save_profile_keymap(profile_name)
             self.ui.profile_listbox_add(profile_name)
             self.ui.update_profiles_combobox()
         except (KeyboardInterrupt, SystemExit):
@@ -196,6 +203,8 @@ class GtkHandlers:
             row.add(label)
             try:
                 self.controller.rename_profile(source_profile_name, target_profile_name)
+                if hasattr(self.ui, 'keymap_tab'):
+                    self.ui.keymap_tab.rename_profile_keymap(source_profile_name, target_profile_name)
                 label.set_text(target_profile_name)
                 self.ui.profile_listbox.invalidate_sort()
                 self.ui.update_profiles_combobox()
@@ -222,6 +231,8 @@ class GtkHandlers:
         profile_name = row.get_children()[0].get_text()
         try:
             self.controller.delete_profile(profile_name)
+            if hasattr(self.ui, 'keymap_tab'):
+                self.ui.keymap_tab.delete_profile_keymap(profile_name)
             self.ui.profile_listbox.remove(row)
             self.ui.update_profiles_combobox()
         except (KeyboardInterrupt, SystemExit):

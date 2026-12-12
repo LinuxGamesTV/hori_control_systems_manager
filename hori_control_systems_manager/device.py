@@ -49,7 +49,7 @@ class Device:
         self.name = None
         self.ready = True
         self.max_range = None
-        self.hori_wheel_axis = None
+#        self.hori_wheel_axis = None
 
         self.set(data)
 
@@ -101,103 +101,81 @@ class Device:
     def get_max_range(self):
         return self.max_range
 
+    def _is_swap_active(self):
+        """Prüft im sysfs 'swap', ob Wine/Proton-Achsenlayout aktiv ist (active: 1)."""
+        path = self.device_file("swap")
+        if not os.access(path, os.F_OK | os.R_OK):
+            return False
+        try:
+            with open(path, "r") as file:
+                data = file.read().strip()
+            return "active: 1" in data
+        except OSError:
+            return False
+
     def list_modes(self):
-        path = self.checked_device_file("alternate_modes")
+        """Emulation/Swap-Modi des HORI TCS Treibers (auto, off=Native, on=Wine/Proton)."""
+        path = self.checked_device_file("swap")
         if not path:
             return None
         with open(path, "r") as file:
-            data = file.read()
-        lines = data.splitlines()
-        reg = re.compile("([^:]+): (.*)")
-        alternate_modes = []
-        for line in lines:
-            matches = reg.match(line)
-            mode_id = matches.group(1)
-            if mode_id == "native":
-                continue
-            name = matches.group(2)
-            if name.endswith("*"):
-                name = name[:-2]
-                selected = True
-            else:
-                selected = False
-            alternate_modes.append([mode_id, name, selected])
-        return alternate_modes
+            data = file.read().strip()
+
+        current = "auto"
+        if data.startswith("off"):
+            current = "off"
+        elif data.startswith("on"):
+            current = "on"
+
+        return [
+            ["auto", "Auto (Native / Wine-Proton)", current == "auto"],
+            ["off", "Linux Native (Wheel = Z)", current == "off"],
+            ["on", "Wine / Proton (Wheel = X)", current == "on"],
+        ]
 
     def get_mode(self):
-        path = self.checked_device_file("alternate_modes")
+        path = self.checked_device_file("swap")
         if not path:
             return None
         with open(path, "r") as file:
-            data = file.read()
-
-        mode_id = None
-        lines = data.splitlines()
-        reg = re.compile("([^:]+): (.*)")
-        for line in lines:
-            matches = reg.match(line)
-            mode_id = matches.group(1)
-            if mode_id == "native":
-                continue
-            name = matches.group(2)
-            if name.endswith("*"):
-                return mode_id
-        return mode_id
+            data = file.read().strip()
+        if data.startswith("off"):
+            return "off"
+        if data.startswith("on"):
+            return "on"
+        return "auto"
 
     def set_mode(self, emulation_mode):
-        path = self.checked_device_file("alternate_modes")
+        path = self.checked_device_file("swap")
         if not path:
             return False
-        old_mode = self.get_mode()
-        if old_mode == emulation_mode:
-            return True
-        self.disable()
-        logging.debug("Setting mode: %s", str(emulation_mode))
+        if emulation_mode not in ("auto", "off", "on"):
+            return False
+        logging.debug("Setting HORI swap mode: %s", str(emulation_mode))
         with open(path, "w") as file:
             file.write(emulation_mode)
-        # Wait for device ready
-        for i in range(10):
-            if self.is_ready():
-                return True
-            time.sleep(1)
-        return False
+        return True
 
     def get_range(self):
         path = self.checked_device_file("range")
         if not path:
             return None
         with open(path, "r") as file:
-            data = file.read()
-        wrange = data.strip()
-        return int(wrange)
+            data = file.read().strip()
+        wrange = int(data)
+        return 1800 if wrange == 0 else wrange
 
     def set_range(self, wrange):
         path = self.checked_device_file("range")
         if not path:
             return False
-        wrange = str(wrange)
-        logging.debug("Setting range: %s", wrange)
+        # HORI-Treiber akzeptiert 180..1800 in exakten 90°-Schritten (oder 0 = Game Setting)
+        wrange = int(wrange)
+        if wrange != 0:
+            wrange = max(180, min(18, int(round(wrange / 90.0)) * 90))
+        logging.debug("Setting HORI range: %s", wrange)
         with open(path, "w") as file:
-            file.write(wrange)
-        return True
-
-    def get_combine_pedals(self):
-        path = self.checked_device_file("combine_pedals")
-        if not path:
-            return None
-        with open(path, "r") as file:
-            data = file.read()
-        combine_pedals = data.strip()
-        return int(combine_pedals)
-
-    def set_combine_pedals(self, combine_pedals):
-        path = self.checked_device_file("combine_pedals")
-        if not path:
-            return False
-        combine_pedals = str(combine_pedals)
-        logging.debug("Setting combined pedals: %s", combine_pedals)
-        with open(path, "w") as file:
-            file.write(combine_pedals)
+            file.write(str(wrange))
         return True
 
     def get_autocenter(self):
@@ -379,8 +357,6 @@ class Device:
             return False
         if not self.check_file_permissions('range'):
             return False
-        if not self.check_file_permissions('combine_pedals'):
-            return False
         if not self.check_file_permissions('gain'):
             return False
         if not self.check_file_permissions('autocenter'):
@@ -419,106 +395,56 @@ class Device:
             if input_device.fd in r:
                 for event in input_device.read():
                     event = self.normalize_event(event)
-#                    if event.type == ecodes.EV_ABS:
-#                        self.last_axis_value[ecodes.ABS_WHEEL = event.value
+                    if event is None:
+                        continue
                     if event.type == ecodes.EV_ABS and event.code in self.last_axis_value:
                         self.last_axis_value[event.code] = event.value
                     yield event
-
+                    
     def normalize_event(self, event):
-        #
-        # Hori Control System Manager expects axes as follows:
-        #
-        # - Steering wheel direction: ABS_X [0, 65535]
-        # - Throttle: ABS_Z [0, 255]
-        # - Brakes: ABS_RZ [0, 255]
-        # - Clutch: ABS_Y [0, 255]
-        # - Hat X: ABS_HAT0X [-1, 1]
-        # - Hat Y: ABS_HAT0Y [-1, 1]
-        #
-
-#        if event.type == ecodes.EV_KEY:
-#            if self.usb_id in [wid.HORI_TCS_WHEEL]:
-#                if event.code in [ecodes.BTN_GEAR_DOWN, ecodes.BTN_GEAR_UP]:
-#                    event.code = event.code - ecodes.BTN_GEAR_DOWN + ecodes.BTN_TRIGGER
-
+        """
+        Normalisiert die Achsen des HORI TCS Treibers auf 0..65535 (alle Achsen haben 65535):
+          - ABS_Z/ABS_X  (0..65535) : Lenkung
+          - ABS_TROTTLE  (0..65535) : Gas (Throttle)
+          - ABS_BRAKE  (0..65535) : Bremse (Brake)
+          - ABS_RZ (0..65535) : Kupplung (Clutch)
+        """
         if event.type != ecodes.EV_ABS:
             return event
 
         if self.usb_id == wid.HORI_TCS_WHEEL:
-            return self.normalize_hori_event(event)
+            swap_active = self._is_swap_active()
 
+            # 1. Lenkachse bestimmen (Native: ABS_Z -> ABS_X, Wine/Proton: bereits ABS_X)
+            if not swap_active:
+                if event.code == ecodes.ABS_Z:
+                    event.code = ecodes.ABS_X
+                    return event
+                # Mini-Stick-Achsen (X und Y im Native-Modus) ausfiltern
+                if event.code in (ecodes.ABS_X, ecodes.ABS_Y):
+                    return None
+            else:
+                if event.code == ecodes.ABS_X:
+                    return event
+                # Mini-Stick-Achsen (Y und Z im Wine-Modus) ausfiltern
+                if event.code in (ecodes.ABS_Y, ecodes.ABS_Z):
+                    return None
 
-        return event
+            # 2. Pedale bleiben 1:1 auf 0..65535 und werden nur auf die Standard-Codes gemappt:
+            # Gas: ABS_THROTTLE
+            if event.code == ecodes.ABS_THROTTLE:
+                return event
 
-    def normalize_hori_event(self, event):
-        # Hori Control System Manager expects axes as follows:
-        #
-        # - Steering wheel direction: ABS_Z [0, 65535]
-        # - Throttle: ABS_THROTTLE [0, 65535]
-        # - Brakes: ABS_BREAK [0, 65535]
-        # - Clutch: ABS_RZ [0, 65535]
-        # - Left Analog Stick (left/right): ABS_X [0, 65535]
-        # - Left Analog Stick (up/down): ABS_Y [0, 65535]
-        # - Right Analog Stick (left/right): ABS_RX [0, 65535]
-        # - Right Analog Stick (up/down): ABS_RY [0, 65535]
-        # - Hat X: ABS_HAT0X [-1, 1]
-        # - Hat Y: ABS_HAT0Y [-1, 1]
-        #
-        # The HORI Truck Control System wheel has two driver modes: native and Wine/Proton
-        # with different axis layouts. Pedals report 0 when released.
-        #
-        #   native:
-        #       - Steering wheel direction: ABS_Z [0, 65535]
-        #       - Throttle: ABS_THROTTLE [0, 65535]
-        #       - Brakes: ABS_BREAK [0, 65535]
-        #       - Clutch: ABS_RZ [0, 65535]
-        #       - Left Analog Stick (left/right): ABS_X [0, 65535]
-        #       - Left Analog Stick (up/down): ABS_Y [0, 65535]
-        #       - Right Analog Stick (left/right): ABS_RX [0, 65535]
-        #       - Right Analog Stick (up/down): ABS_RY [0, 65535]
-        #       - Hat X: ABS_HAT0X [-1, 1]
-        #       - Hat Y: ABS_HAT0Y [-1, 1]
-        #
-        #   Wine/Proton:
-        #       - Steering wheel direction: ABS_x [0, 65535]
-        #       - Throttle: ABS_THROTTLE [0, 65535]
-        #       - Brakes: ABS_BREAK [0, 65535]
-        #       - Clutch: ABS_RZ [0, 65535]
-        #       - Left Analog Stick (left/right): ABS_Z [0, 65535]
-        #       - Left Analog Stick (up/down): ABS_Y [0, 65535]
-        #       - Right Analog Stick (left/right): ABS_RX [0, 65535]
-        #       - Right Analog Stick (up/down): ABS_RY [0, 65535]
-        #       - Hat X: ABS_HAT0X [-1, 1]
-        #       - Hat Y: ABS_HAT0Y [-1, 1]
-        #
+            # Bremse: ABS_BRAKE 
+            if event.code == ecodes.ABS_BRAKE:
+                return event
 
-        if self.hori_wheel_axis is None:
-            abs_codes = [code for code, _ in self.get_capabilities().get(ecodes.EV_ABS, [])]
-            self.hori_wheel_axis = ecodes.ABS_Z if ecodes.ABS_Z in abs_codes else ecodes.ABS_Z
+            # Kupplung: ABS_CLUTCH / ABS_RZ (5) -> ABS_RZ
+            if event.code == ecodes.ABS_RZ:
+                return event
 
-        if self.hori_wheel_axis == ecodes.ABS_WHEEL:
-            mapping = {
-                ecodes.ABS_WHEEL: ecodes.ABS_X,
-                ecodes.ABS_THROTTLE: ecodes.ABS_,
-                ecodes.ABS_BRAKE: ecodes.ABS_RZ,
-                ecodes.ABS_RZ: ecodes.ABS_Y,
-                ecodes.ABS_X: ecodes.ABS_HAT1X,
-                ecodes.ABS_Y: ecodes.ABS_HAT1Y,
-            }
-#        else:
-#            mapping = {
-#                ecodes.ABS_THROTTLE: ecodes.ABS_Z,
-#                ecodes.ABS_RUDDER: ecodes.ABS_RZ,
-#                ecodes.ABS_RZ: ecodes.ABS_Y,
-#                ecodes.ABS_Z: ecodes.ABS_HAT1X,
-#                ecodes.ABS_Y: ecodes.ABS_HAT1Y,
-#            }
+            # Übrige Achsen (Mini-Stick Rx/Ry, ABS_MISC) ausfiltern
+            if event.code in (ecodes.ABS_RX, ecodes.ABS_RY, ecodes.ABS_MISC):
+                return None
 
-        if event.code not in mapping:
-            return event
-        event.code = mapping[event.code]
-        if event.code in [ecodes.ABS_Z, ecodes.ABS_RZ, ecodes.ABS_Y]:
-            # [0 released, 65535 pressed] -> [255 released, 0 pressed]
-            event.value = 255 - event.value // 257
         return event

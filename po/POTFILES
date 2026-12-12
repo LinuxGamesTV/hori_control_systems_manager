@@ -1,5 +1,10 @@
 hori_control_systems_manager/application.py
 hori_control_systems_manager/gui.py
+hori_control_systems_manager/gtk_handlers.py
+hori_control_systems_manager/gtk_ui.py
+hori_control_systems_manager/hori_tcs_gui.py
+hori_control_systems_manager/hori_tcs_keymap_gui.py
+hori_control_systems_manager/hori_tcs_updater.py
 hori_control_systems_manager/main.ui
 hori_control_systems_manager/combined_chart.py
 data/io.github.LinuxGamesTV.hori_control_systems_manager.desktop.in
