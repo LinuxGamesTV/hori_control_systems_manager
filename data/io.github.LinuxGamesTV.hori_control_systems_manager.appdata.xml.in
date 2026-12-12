@@ -39,10 +39,21 @@
   <screenshots>
     <screenshot type="default">
       <caption>Home page</caption>
-      <image>https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/oversteer-readme.png</image>
-    </screenshot>
+      <image>https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/hori_control_system_manager-readme.png</image>
+      <image>https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/hori_control_system_manager-whelltab-readme.png</image>
+      <image>https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/hori_control_system_manager-keymapping-readme.png</image>
+      <image>https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/hori_control_system_manager-firmware-readme.png</image>
+      <image>https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/hori_control_system_manager-shiftertab-readme.png</image>
+  </screenshot>
   </screenshots>
     <releases>
+      <release version="0.0.2" date="2026-12-12">
+        <description>
+          <ul>
+            <li>Adding Shifter Tab, Keymapping Tab, Firmware Updater/Check (Work in progress)</li>
+          </ul>
+        </description>
+      </release>
       <release version="0.0.1" date="2026-11-20">
         <description>
           <ul>

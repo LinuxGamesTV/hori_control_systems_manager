@@ -3402,10 +3402,11 @@ Be careful when running the tests and follow the instructions as closely as poss
     <property name="destroy-with-parent">True</property>
     <property name="type-hint">dialog</property>
     <property name="transient-for">main_window</property>
-    <property name="program-name">Hori Control System Manager - Steering Wheel Manager</property>
+    <property name="program-name">Hori Control System Manager - Steering Wheel Manager
+       based on Oversteer</property>
     <property name="version">0.0.0</property>
-    <property name="copyright">Copyright © 2019-2023 Bernat Arlandis</property>
-    <property name="authors">Bernat Arlandis</property>
+    <property name="copyright">Copyright © 2026 Peter Stein</property>
+    <property name="authors">Peter Stein, Bernat Arlandis</property>
     <property name="translator-credits">Hüseyin Fahri Uzun (Turkish)
 Kálmán „KAMI” Szalai (Hungarian)
 Kim Kuparinen (Finnish)
