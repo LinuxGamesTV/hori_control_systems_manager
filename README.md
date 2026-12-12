@@ -1,7 +1,7 @@
 # Hori Cotrol Syystems Manager - Hori Steering Wheel Manager for Linux
 
 <p align="center">
-  <img src="data/oversteer-readme.png">
+  <img src="data/hori_control_system_manager-readme.png">
 </p>
 
 <a href="https://repology.org/project/unit/versions">
