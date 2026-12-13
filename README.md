@@ -10,7 +10,7 @@ Linux using the features provided by the loaded modules (based on [_Oversteer_](
 hardware support, you'll still need this driver module that enables the hardware
 on Linux: [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems).
 
-The Hori Force Feedback Truck Control System will not work ad won't have FFB without specific drivers [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems) that support
+The Hori Force Feedback Truck Control System will not work and won't have FFB without specific drivers [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems) that support
 that feature.
 
 I can test only on a Hori Force Feedback Truck Control System. Please, report your
@@ -28,7 +28,7 @@ This section lists devices currently recognized. Being in this list doesn't
 imply good hardware support. __When thinking about buying a wheel don't rely
 solely on the information here__.
 
-_Hori Cotrol Syystems Manager_ recognizes the following Logitech wheels which are supported by the
+_Hori Cotrol Syystems Manager_ recognizes the following Hori wheels which are not supported by the
 default in-kernel module:
 
 - Hori Force Feedback Truck Control System
@@ -37,9 +37,7 @@ Wheels using the Hori Control Systems Kernel Module can get improved
 support using [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems), with more
 effects and features. Some games won't have full FFB without it.
 
-The following wheels will need custom driver modules for FFB support.
-These drivers are still being worked on. **(I'm NOT claiming they will fully
-work. Please, check the related projects for more information.)**:
+The following wheels will need custom driver modules for FFB support:
 
 - Hori Force Feedback Truck Control System for PC with [_Hori Control Systems Kernel Module_](https://github.com/LinuxGamesTV/hori_control_systems).
 
