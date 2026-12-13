@@ -1,4 +1,4 @@
-# Hori Cotrol Syystems Manager - Hori Steering Wheel Manager for Linux
+# Hori Control Systems Manager - Hori Steering Wheel Manager for Linux
 
 <p align="center">
   <img src="data/hori_control_system_manager-readme.png">
