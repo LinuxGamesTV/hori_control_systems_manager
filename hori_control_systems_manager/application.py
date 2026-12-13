@@ -29,7 +29,7 @@ class Application:
         parser.add_argument('--device', help=_("Device path"))
         parser.add_argument('--list', action='store_true', help=_("list connected devices"))
         parser.add_argument('--mode', help=_("set the compatibility mode"))
-        parser.add_argument('--range', type=int, help=_("set the rotation range [180-1800]"))
+        parser.add_argument('--range', type=int, help=_("set the rotation range [180-1800], range [0] set to Game Settings"))
         parser.add_argument('--combine-pedals', type=int, dest='combine_pedals', help=_("combine pedals [0-2]"))
         parser.add_argument('--autocenter', type=int, help=_("set the autocenter strength [0-100]"))
         parser.add_argument('--ff-gain', type=int, help=_("set the FF gain [0-100]"))

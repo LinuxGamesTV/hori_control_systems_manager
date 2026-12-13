@@ -47,6 +47,13 @@
   </screenshot>
   </screenshots>
     <releases>
+      <release version="0.0.3" date="2026-12-13">
+        <description>
+          <ul>
+            <li>fixing range bug and add Game Setting mode to range</li>
+          </ul>
+        </description>
+      </release>
       <release version="0.0.2" date="2026-12-12">
         <description>
           <ul>
