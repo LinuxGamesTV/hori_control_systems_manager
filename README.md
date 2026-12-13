@@ -24,9 +24,7 @@ __Use at your own risk. Suggestions, bugs and pull requests welcome.__
 _Hori Cotrol Syystems Manager_ maintains a list of known wheel devices. If your wheel isn't
 recognized, please contact me.
 
-This section lists devices currently recognized. Being in this list doesn't
-imply good hardware support. __When thinking about buying a wheel don't rely
-solely on the information here__.
+This section lists devices currently recognized.
 
 _Hori Cotrol Syystems Manager_ recognizes the following Hori wheels which are not supported by the
 default in-kernel module:
