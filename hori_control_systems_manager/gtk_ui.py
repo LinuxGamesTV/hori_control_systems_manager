@@ -423,7 +423,7 @@ class GtkUi:
             self.emulation_mode_combobox.set_sensitive(True)
             self.change_emulation_mode_button.set_sensitive(True)
             self.emulation_mode_combobox.set_active_id(mode)
-
+    
     def set_range(self, wrange):
         if wrange is None:
             self.wheel_range.set_sensitive(False)
@@ -433,10 +433,10 @@ class GtkUi:
         self.wheel_range.set_sensitive(True)
         self.wheel_range_overlay_always.set_sensitive(True)
         self.wheel_range_overlay_auto.set_sensitive(True)
-        wrange = int(wrange) / 10
-        self.wheel_range.set_value(wrange)
-        wrange = str(round(wrange * 10))
-        self.overlay_wheel_range.set_label(wrange)
+        wrange = int(wrange)
+        self.wheel_range.set_value(wrange / 10)
+        label = _("Game Setting") if wrange == 0 else str(wrange)
+        self.overlay_wheel_range.set_label(label)
 
     def set_combine_pedals(self, combine_pedals):
         if combine_pedals is None:
@@ -974,6 +974,7 @@ class GtkUi:
 
     def _set_range_markers(self, max_range):
         self.wheel_range.clear_marks()
+        self.wheel_range.add_mark(0, Gtk.PositionType.BOTTOM, 'Game Setting')
         if max_range >= 180:
             self.wheel_range.add_mark(18, Gtk.PositionType.BOTTOM, '180')
         if max_range >= 270:

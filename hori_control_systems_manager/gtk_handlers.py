@@ -16,7 +16,27 @@ class GtkHandlers:
         self.controller = controller
 
     def format_wheel_range_value(self, scale, value):
-        return str(round(value * 10))
+        deg = round(value * 10)
+        return _("Game Setting") if deg == 0 else f"{deg}°"
+
+    def on_wheel_range_value_changed(self, widget):
+        val = widget.get_value()
+        # Zwischen 1 und 17 (10°..170°) auf 0 (Game Setting) oder 18 (180°) einrasten
+        if 0 < val < 9:
+            snapped = 0
+        elif 9 <= val < 18:
+            snapped = 18
+        else:
+            snapped = int(round(val / 9.0)) * 9
+
+        if widget.get_value() != snapped:
+            widget.set_value(snapped)
+            return
+
+        wrange = snapped * 10
+        self.model.set_range(wrange)
+        label = _("Game Setting") if wrange == 0 else str(wrange)
+        self.ui.overlay_wheel_range.set_label(label)
 
     def on_main_window_destroy(self, *args):
         self.ui.quit()

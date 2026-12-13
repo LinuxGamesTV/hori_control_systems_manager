@@ -415,10 +415,9 @@ class Gui:
 
     def add_range(self, delta):
         max_range = self.device.get_max_range()
-        wrange = self.model.get_range()
-        wrange = wrange + delta
-        if wrange < 40:
-            wrange = 40
+        wrange = self.model.get_range() + delta
+        if wrange < 180:
+            wrange = 0 if delta < 0 else 180
         if wrange > max_range:
             wrange = max_range
         self.ui.set_range(wrange)

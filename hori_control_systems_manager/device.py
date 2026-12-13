@@ -162,8 +162,7 @@ class Device:
             return None
         with open(path, "r") as file:
             data = file.read().strip()
-        wrange = int(data)
-        return 1800 if wrange == 0 else wrange
+        return int(data)
 
     def set_range(self, wrange):
         path = self.checked_device_file("range")
@@ -172,7 +171,7 @@ class Device:
         # HORI-Treiber akzeptiert 180..1800 in exakten 90°-Schritten (oder 0 = Game Setting)
         wrange = int(wrange)
         if wrange != 0:
-            wrange = max(180, min(18, int(round(wrange / 90.0)) * 90))
+            wrange = max(180, min(1800, int(round(wrange / 90.0)) * 90))
         logging.debug("Setting HORI range: %s", wrange)
         with open(path, "w") as file:
             file.write(str(wrange))
