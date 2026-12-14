@@ -47,6 +47,13 @@
   </screenshot>
   </screenshots>
     <releases>
+            <release version="0.0.4" date="2026-12-14">
+        <description>
+          <ul>
+            <li>fixing button bug</li>
+          </ul>
+        </description>
+      </release>
       <release version="0.0.3" date="2026-12-13">
         <description>
           <ul>
