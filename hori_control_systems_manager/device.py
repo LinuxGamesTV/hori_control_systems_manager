@@ -22,6 +22,7 @@ DEVICE_SETTINGS = [
     'ffb_strength',
     'ffb_vibration',
     'stick_level',
+    'virtual_mouse',
 ]
 
 class Device:

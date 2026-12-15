@@ -523,6 +523,24 @@ class GtkUi:
         listbox.set_border_width(10)
         listbox.get_style_context().add_class('list')
 
+        self.virtual_mouse_switch = Gtk.Switch()
+        self.virtual_mouse_switch.set_valign(Gtk.Align.CENTER)
+        self.virtual_mouse_switch.connect('state-set', handlers.on_virtual_mouse_state_set)
+        vm_label = Gtk.Label(label=_("Virtual mouse"))
+        vm_label.set_halign(Gtk.Align.START)
+        vm_box = Gtk.Box(spacing=64)
+        vm_box.set_valign(Gtk.Align.CENTER)
+        vm_box.set_tooltip_text(_("Enables or disables the virtual mouse emulated by the mini-stick."))
+        vm_box.pack_start(vm_label, True, True, 0)
+        vm_box.pack_start(self.virtual_mouse_switch, False, False, 0)
+        self.virtual_mouse_row = Gtk.ListBoxRow()
+        self.virtual_mouse_row.set_size_request(-1, 70)
+        self.virtual_mouse_row.set_activatable(False)
+        self.virtual_mouse_row.set_selectable(False)
+        self.virtual_mouse_row.add(vm_box)
+        self.virtual_mouse_row.show_all()
+        listbox.add(self.virtual_mouse_row)
+
         self.device_setting_rows = {}
         self.device_setting_scales = {}
         for name, label, tooltip, lower, upper in widgets:
@@ -576,6 +594,18 @@ class GtkUi:
         self.firmware_tab = HoriFirmwareTab()
         self.firmware_tab.show_all()
         self.main_notebook.append_page(self.firmware_tab, Gtk.Label(label=_("Firmware")))
+
+    def set_virtual_mouse(self, state):
+        if not hasattr(self, 'virtual_mouse_row'):
+            return
+        self.virtual_mouse_row.show()
+        if state is None:
+            self.virtual_mouse_switch.set_sensitive(False)
+        else:
+            self.virtual_mouse_switch.set_sensitive(True)
+            self.virtual_mouse_switch.set_active(bool(state))
+        if not self.is_shifter_mode:
+            self.device_settings_page.show()
 
     def set_device_setting(self, name, value):
         row = self.device_setting_rows[name]

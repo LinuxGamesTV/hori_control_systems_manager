@@ -123,6 +123,9 @@ class GtkHandlers:
     def on_languages_changed(self, widget):
         self.controller.set_locale(widget.get_active_id())
 
+    def on_virtual_mouse_state_set(self, widget, state):
+        self.model.set_virtual_mouse(state)
+
     def on_device_setting_value_changed(self, widget, name):
         self.model.set_device_setting(name, widget.get_value())
 

@@ -47,7 +47,14 @@
   </screenshot>
   </screenshots>
     <releases>
-            <release version="0.0.4" date="2026-12-14">
+      <release version="0.0.5" date="2026-12-15">
+        <description>
+          <ul>
+            <li>add a virtual mouse toogle, so you can toogle the virtual mouse via Gaming Profiles on or off</li>
+          </ul>
+        </description>
+      </release>
+      <release version="0.0.4" date="2026-12-14">
         <description>
           <ul>
             <li>fixing button bug</li>

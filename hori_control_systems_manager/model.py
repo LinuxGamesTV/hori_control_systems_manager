@@ -21,6 +21,7 @@ class Model:
         'use_buttons': None,
         'center_wheel': None,
         'start_app_manually': None,
+        'virtual_mouse': None,
     }
 
     types = {
@@ -37,6 +38,7 @@ class Model:
         'use_buttons': 'boolean',
         'center_wheel': 'boolean',
         'start_app_manually': 'boolean',
+        'virtual_mouse': 'boolean',
     }
 
     for name in DEVICE_SETTINGS:
@@ -87,9 +89,11 @@ class Model:
             'use_buttons': False if self.device.get_range() is not None else None,
             'center_wheel': False,
             'start_app_manually': False,
+            'virtual_mouse': self.device.get_device_setting('virtual_mouse'),
         }
         for name in DEVICE_SETTINGS:
-            settings[name] = self.device.get_device_setting(name)
+            if name not in settings:
+                settings[name] = self.device.get_device_setting(name)
         return settings
 
     def update_from_device_settings(self):
@@ -121,6 +125,10 @@ class Model:
                 data[key] = bool(int(value))
             elif self.types[key] == 'tuple':
                 data[key] = tuple(map(int, value.split(',')))
+
+        if data.get('virtual_mouse') is None and self.device is not None:
+            vm = self.device.get_device_setting('virtual_mouse')
+            data['virtual_mouse'] = bool(vm) if vm is not None else False
 
         self.data = data
         self.save_reference_values()
@@ -268,6 +276,14 @@ class Model:
     def get_start_app_manually(self):
         return self.data['start_app_manually']
 
+    def set_virtual_mouse(self, value):
+        value = bool(value)
+        if self.set_if_changed('virtual_mouse', value):
+            self.device.set_device_setting('virtual_mouse', 1 if value else 0)
+
+    def get_virtual_mouse(self):
+        return self.data['virtual_mouse']
+
     def flush_device(self):
         logging.debug("flush_device")
         if self.data['mode'] is not None:
@@ -309,6 +325,8 @@ class Model:
         self.ui.set_use_buttons(data['use_buttons'])
         self.ui.set_center_wheel(data['center_wheel'])
         self.ui.set_start_app_manually(data['start_app_manually'])
+        if hasattr(self.ui, 'set_virtual_mouse'):
+            self.ui.set_virtual_mouse(data['virtual_mouse'])
         for name in DEVICE_SETTINGS:
             self.ui.set_device_setting(name, data[name])
         self.update_save_profile_button()
