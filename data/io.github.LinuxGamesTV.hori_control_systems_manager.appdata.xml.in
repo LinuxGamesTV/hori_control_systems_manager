@@ -47,6 +47,13 @@
   </screenshot>
   </screenshots>
     <releases>
+      <release version="0.0.6" date="2026-12-16">
+        <description>
+          <ul>
+            <li>Fixed Keymapping Profile bug</li>
+          </ul>
+        </description>
+      </release>
       <release version="0.0.5" date="2026-12-15">
         <description>
           <ul>
