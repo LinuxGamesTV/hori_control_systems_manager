@@ -388,8 +388,9 @@ class GtkUi:
         self.update_profiles_combobox()
 
     def set_profile(self, profile):
-        if self.profile_combobox.get_model() is not None:
-            self.profile_combobox.set_active_id(profile)
+        if self.profile_combobox.get_model() is not None and profile:
+            prof_name = os.path.splitext(os.path.basename(profile))[0]
+            self.profile_combobox.set_active_id(prof_name)
 
     def set_max_range(self, max_range):
         if not max_range or max_range <= 0:
@@ -589,6 +590,7 @@ class GtkUi:
         self.device_settings_page = page
         self.main_notebook.insert_page(page, Gtk.Label(label=_("Wheel")), 3)
         self.keymap_tab = HoriKeymapTab()
+        self.keymap_tab._on_changed_cb = self.enable_save_profile
         self.keymap_tab.show_all()
         self.main_notebook.append_page(self.keymap_tab, Gtk.Label(label=_("Keymapper")))
         self.firmware_tab = HoriFirmwareTab()
@@ -608,6 +610,8 @@ class GtkUi:
             self.device_settings_page.show()
 
     def set_device_setting(self, name, value):
+        if name == 'virtual_mouse':
+            return self.set_virtual_mouse(value)
         row = self.device_setting_rows[name]
         if value is None:
             row.hide()

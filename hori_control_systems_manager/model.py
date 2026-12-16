@@ -105,9 +105,6 @@ class Model:
     def load(self, profile_file):
         logging.debug('Load')
 
-        if profile_file == self.profile:
-            return
-
         config = configparser.ConfigParser()
         config.read(profile_file)
         data = self.defaults.copy()

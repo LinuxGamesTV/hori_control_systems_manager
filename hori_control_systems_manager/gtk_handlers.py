@@ -165,6 +165,8 @@ class GtkHandlers:
 
     def on_profile_changed(self, combobox):
         profile_name = combobox.get_active_id()
+        if profile_name is None:
+            return
         self.controller.load_profile(profile_name)
         if hasattr(self.ui, 'keymap_tab'):
             self.ui.keymap_tab.load_profile_keymap(profile_name)

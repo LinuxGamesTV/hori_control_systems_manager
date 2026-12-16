@@ -135,6 +135,7 @@ class HoriKeymapTab(Gtk.Box):
             for target, max_btn in MAX_BUTTONS.items()
         }
         self.active_profile = None
+        self._on_changed_cb = None
 
         self.stop_event = threading.Event()
         self.capture_open = False
@@ -437,13 +438,15 @@ class HoriKeymapTab(Gtk.Box):
             _("<b>Profile:</b> %s") % GLib.markup_escape_text(safe)
         )
         prof_file = os.path.join(PROFILE_KEYMAP_DIR, f"{safe}.conf")
-        if self._read_conf_file(prof_file):
-            try:
-                self._write_conf_file(CONF_FILE)
-            except OSError:
-                pass
-            self._apply_to_sysfs()
-            self.refresh_tables()
+        if not self._read_conf_file(prof_file):
+            for target, max_btn in MAX_BUTTONS.items():
+                self.mappings[target] = {i: (0, 0) for i in range(1, max_btn + 1)}
+        try:
+            self._write_conf_file(CONF_FILE)
+        except OSError:
+            pass
+        self._apply_to_sysfs()
+        self.refresh_tables()
 
     def save_profile_keymap(self, profile_name):
         """Called when saving/creating an Oversteer profile."""
@@ -538,6 +541,8 @@ class HoriKeymapTab(Gtk.Box):
         if target and btn:
             self.mappings[target][btn] = (0, 0)
             self.refresh_tables()
+            if callable(self._on_changed_cb):
+                self._on_changed_cb()
 
     def resolve_gdk_key(self, event):
         if event.keyval in MOD_KEYVALS:
@@ -599,6 +604,8 @@ class HoriKeymapTab(Gtk.Box):
             kc, mods = res
             self.mappings[target][btn] = (kc, mods)
             self.refresh_tables()
+            if callable(self._on_changed_cb):
+                self._on_changed_cb()
             dlg.response(Gtk.ResponseType.OK)
             return True
 

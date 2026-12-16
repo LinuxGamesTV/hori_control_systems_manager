@@ -97,6 +97,8 @@ class Gui:
 
         if self.app.args.profile is not None:
             self.ui.set_profile(self.app.args.profile)
+            if hasattr(self.ui, 'keymap_tab'):
+                self.ui.keymap_tab.load_profile_keymap(self.app.args.profile)
 
         start_manually = self.app.args.start_manually
         if start_manually is None:
