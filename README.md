@@ -91,6 +91,11 @@ Download the tar.gz, unpack it and copy the content as root in `/`
 `sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Tumbleweed Hori && zypper in hori_control_systems_manager hori_control_systems`
 
 
+### opensuse Slowroll
+
+`sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Slowroll Hori && zypper in hori_control_systems_manager hori_control_systems`
+
+
 
 ### Flathub
 
