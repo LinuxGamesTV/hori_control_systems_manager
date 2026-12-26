@@ -77,10 +77,18 @@ what they're doing.
 ### AppImage
 
 
+### Linux
+Download the tar.gz, unpack it and copy the content as root in `/` 
+
+
 ### Arch
 
 
 ### Gentoo
+
+### opensuse Tumleweed
+
+`sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Tumbleweed Hori && zypper in hori_control_systems_manager hori_control_systems`
 
 
 
