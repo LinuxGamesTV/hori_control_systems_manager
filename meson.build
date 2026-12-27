@@ -1,5 +1,5 @@
 project('hori_control_systems_manager',
-  version: '0.0.6',
+  version: '0.0.7',
   meson_version: '>= 0.56.0'
 )
 

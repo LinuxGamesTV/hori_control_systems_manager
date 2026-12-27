@@ -22,6 +22,9 @@ class Model:
         'center_wheel': None,
         'start_app_manually': None,
         'virtual_mouse': None,
+        'invert_throttle': None,
+        'invert_brakes': None,
+        'invert_clutch': None,
     }
 
     types = {
@@ -39,6 +42,9 @@ class Model:
         'center_wheel': 'boolean',
         'start_app_manually': 'boolean',
         'virtual_mouse': 'boolean',
+        'invert_throttle': 'boolean',
+        'invert_brakes': 'boolean',
+        'invert_clutch': 'boolean',
     }
 
     for name in DEVICE_SETTINGS:
@@ -76,6 +82,7 @@ class Model:
                 self.ui.enable_save_profile()
 
     def read_device_settings(self):
+        inv_mask = self.device.get_invert_axes()
         settings = {
             'mode': self.device.get_mode(),
             'range': self.device.get_range(),
@@ -90,6 +97,9 @@ class Model:
             'center_wheel': False,
             'start_app_manually': False,
             'virtual_mouse': self.device.get_device_setting('virtual_mouse'),
+            'invert_clutch': bool(inv_mask & (1 << 5)) if inv_mask is not None else None,
+            'invert_throttle': bool(inv_mask & (1 << 7)) if inv_mask is not None else None,
+            'invert_brakes': bool(inv_mask & (1 << 6)) if inv_mask is not None else None,
         }
         for name in DEVICE_SETTINGS:
             if name not in settings:
@@ -281,6 +291,30 @@ class Model:
     def get_virtual_mouse(self):
         return self.data['virtual_mouse']
 
+    def set_invert_throttle(self, value):
+        value = bool(value)
+        if self.set_if_changed('invert_throttle', value):
+            self.device.set_invert_axis('throttle', value)
+
+    def get_invert_throttle(self):
+        return self.data['invert_throttle']
+
+    def set_invert_brakes(self, value):
+        value = bool(value)
+        if self.set_if_changed('invert_brakes', value):
+            self.device.set_invert_axis('brake', value)
+
+    def get_invert_brakes(self):
+        return self.data['invert_brakes']
+
+    def set_invert_clutch(self, value):
+        value = bool(value)
+        if self.set_if_changed('invert_clutch', value):
+            self.device.set_invert_axis('clutch', value)
+
+    def get_invert_clutch(self):
+        return self.data['invert_clutch']
+
     def flush_device(self):
         logging.debug("flush_device")
         if self.data['mode'] is not None:
@@ -301,6 +335,12 @@ class Model:
             self.device.set_friction_level(self.data['friction_level'])
         if self.data['ffb_leds'] is not None:
             self.device.set_ffb_leds(self.data['ffb_leds'])
+        if self.data['invert_throttle'] is not None:
+            self.device.set_invert_axis('throttle', self.data['invert_throttle'])
+        if self.data['invert_brakes'] is not None:
+            self.device.set_invert_axis('brake', self.data['invert_brakes'])
+        if self.data['invert_clutch'] is not None:
+            self.device.set_invert_axis('clutch', self.data['invert_clutch'])
         for name in DEVICE_SETTINGS:
             if self.data[name] is not None:
                 self.device.set_device_setting(name, self.data[name])
@@ -324,6 +364,9 @@ class Model:
         self.ui.set_start_app_manually(data['start_app_manually'])
         if hasattr(self.ui, 'set_virtual_mouse'):
             self.ui.set_virtual_mouse(data['virtual_mouse'])
+        self.ui.set_invert_throttle(data['invert_throttle'])
+        self.ui.set_invert_brakes(data['invert_brakes'])
+        self.ui.set_invert_clutch(data['invert_clutch'])
         for name in DEVICE_SETTINGS:
             self.ui.set_device_setting(name, data[name])
         self.update_save_profile_button()

@@ -100,14 +100,17 @@ class GtkHandlers:
         wrange = int(self.ui.wheel_range.get_value() * 10)
         self.ui.overlay_wheel_range.set_label(str(wrange))
 
-    def on_combine_none_clicked(self, widget):
-        self.model.set_combine_pedals(0)
+    def on_invert_throttle_state_set(self, widget, state):
+        self.model.set_invert_throttle(state)
+        return False
 
-    def on_combine_brakes_clicked(self, widget):
-        self.model.set_combine_pedals(1)
+    def on_invert_brakes_state_set(self, widget, state):
+        self.model.set_invert_brakes(state)
+        return False
 
-    def on_combine_clutch_clicked(self, widget):
-        self.model.set_combine_pedals(2)
+    def on_invert_clutch_state_set(self, widget, state):
+        self.model.set_invert_clutch(state)
+        return False
 
     def on_ff_gain_value_changed(self, widget):
         ff_gain = int(widget.get_value())

@@ -343,6 +343,37 @@ class Device:
         with open(path, "w") as file:
             file.write(value)
         return True
+    def get_invert_axes(self):
+        path = self.checked_device_file("invert_axes")
+        if not path:
+            return None
+        try:
+            with open(path, "r") as file:
+                data = file.read().strip()
+            # Liest den führenden Hex-Wert aus "0x60 (x:0 y:0 ...)"
+            return int(data.split()[0], 16)
+        except (OSError, ValueError, IndexError):
+            return 0
+
+    def set_invert_axes(self, mask):
+        path = self.checked_device_file("invert_axes")
+        if not path:
+            return False
+        val = f"0x{int(mask) & 0xff:02x}"
+        logging.debug("Setting invert_axes mask: %s", val)
+        with open(path, "w") as file:
+            file.write(val)
+        return True
+
+    def set_invert_axis(self, axis_name, enabled):
+        path = self.checked_device_file("invert_axes")
+        if not path:
+            return False
+        cmd = f"{axis_name} {1 if enabled else 0}"
+        logging.debug("Setting invert_axes: %s", cmd)
+        with open(path, "w") as file:
+            file.write(cmd)
+        return True
 
     def center_wheel(self):
         self.set_autocenter(100)
@@ -370,6 +401,8 @@ class Device:
         if not self.check_file_permissions('ffb_leds'):
             return False
         if not self.check_file_permissions('peak_ffb_level'):
+            return False
+        if not self.check_file_permissions('invert_axes'):
             return False
         for name in DEVICE_SETTINGS:
             if not self.check_file_permissions(name):

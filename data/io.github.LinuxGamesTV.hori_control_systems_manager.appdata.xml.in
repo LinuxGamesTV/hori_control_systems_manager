@@ -47,6 +47,13 @@
   </screenshot>
   </screenshots>
     <releases>
+      <release version="0.0.7" date="2026-12-27">
+        <description>
+          <ul>
+            <li>Add invertet axes for Clutch (ABS_RZ), Brake (ABS_BRAKE) and Throttle (ABS_THROTTLE)</li>
+          </ul>
+        </description>
+      </release>
       <release version="0.0.6" date="2026-12-16">
         <description>
           <ul>

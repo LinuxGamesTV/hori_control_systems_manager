@@ -453,6 +453,42 @@ class GtkUi:
         else:
             self.combine_none.set_active(True)
 
+    def set_invert_throttle(self, state):
+        if not hasattr(self, 'invert_throttle_row'):
+            return
+        self.invert_throttle_row.show()
+        if state is None:
+            self.invert_throttle_switch.set_sensitive(False)
+        else:
+            self.invert_throttle_switch.set_sensitive(True)
+            self.invert_throttle_switch.set_active(bool(state))
+        if not self.is_shifter_mode:
+            self.device_settings_page.show()
+
+    def set_invert_brake(self, state):
+        if not hasattr(self, 'invert_brake_row'):
+            return
+        self.invert_brake_row.show()
+        if state is None:
+            self.invert_brake_switch.set_sensitive(False)
+        else:
+            self.invert_brake_switch.set_sensitive(True)
+            self.invert_brake_switch.set_active(bool(state))
+        if not self.is_shifter_mode:
+            self.device_settings_page.show()
+
+    def set_invert_clutch(self, state):
+        if not hasattr(self, 'invert_clutch_row'):
+            return
+        self.invert_clutch_row.show()
+        if state is None:
+            self.invert_clutch_switch.set_sensitive(False)
+        else:
+            self.invert_clutch_switch.set_sensitive(True)
+            self.invert_clutch_switch.set_active(bool(state))
+        if not self.is_shifter_mode:
+            self.device_settings_page.show()
+
     def set_autocenter(self, autocenter):
         if autocenter is None:
             self.autocenter.set_sensitive(False)
@@ -680,6 +716,27 @@ class GtkUi:
 
     def set_brakes_input(self, value):
         self.brakes_input.set_value(self._round_input(value / 65535, 2))
+
+    def set_invert_clutch(self, state):
+        if state is None:
+            self.invert_clutch.set_sensitive(False)
+        else:
+            self.invert_clutch.set_sensitive(True)
+            self.invert_clutch.set_active(bool(state))
+
+    def set_invert_brakes(self, state):
+        if state is None:
+            self.invert_brakes.set_sensitive(False)
+        else:
+            self.invert_brakes.set_sensitive(True)
+            self.invert_brakes.set_active(bool(state))
+
+    def set_invert_throttle(self, state):
+        if state is None:
+            self.invert_throttle.set_sensitive(False)
+        else:
+            self.invert_throttle.set_sensitive(True)
+            self.invert_throttle.set_active(bool(state))
 
     def set_hatx_input(self, value):
         if value < 0:
@@ -922,6 +979,9 @@ class GtkUi:
         self.clutch_input = self.builder.get_object('clutch_input')
         self.accelerator_input = self.builder.get_object('accelerator_input')
         self.brakes_input = self.builder.get_object('brakes_input')
+        self.invert_clutch = self.builder.get_object('invert_clutch')
+        self.invert_brakes = self.builder.get_object('invert_brakes')
+        self.invert_throttle = self.builder.get_object('invert_throttle')
         self.hat_up_input = self.builder.get_object('hat_up_input')
         self.hat_down_input = self.builder.get_object('hat_down_input')
         self.hat_left_input = self.builder.get_object('hat_left_input')
