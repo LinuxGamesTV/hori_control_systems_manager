@@ -1,0 +1,100 @@
+name: Build DEB Package
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            meson ninja-build gettext pkg-config \
+            python3 python3-gi python3-gi-cairo \
+            python3-evdev python3-pyudev python3-usb \
+            python3-matplotlib python3-scipy \
+            libgirepository1.0-dev libgtk-3-dev \
+            dpkg-dev fakeroot
+
+      - name: Build and stage files
+        run: |
+          rm -rf build pkg
+          meson setup build --prefix=/usr --buildtype=release
+          DESTDIR=$PWD/pkg ninja -C build install
+
+      - name: Create DEBIAN control and maintainer scripts
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/v}"
+          else
+            VERSION="0.0.7+git$(git rev-parse --short HEAD)"
+          fi
+
+          mkdir -p pkg/DEBIAN
+
+          cat << EOF > pkg/DEBIAN/control
+          Package: hori-control-systems-manager
+          Version: ${VERSION}
+          Section: utils
+          Priority: optional
+          Architecture: all
+          Maintainer: Peter Stein <linuxgamestv@gmail.com>
+          Depends: python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, python3-evdev, python3-pyudev, python3-usb, python3-matplotlib, python3-scipy, librsvg2-common
+          Description: Configuration and testing tool for HORI Force Feedback Truck Control System
+           A GTK3 desktop application to configure steering angle, force feedback,
+           compatibility modes, and test axes/buttons on Linux.
+          EOF
+
+          cat << 'EOF' > pkg/DEBIAN/postinst
+          #!/bin/sh
+          set -e
+          if command -v udevadm >/dev/null 2>&1; then
+            udevadm control --reload-rules || true
+            udevadm trigger || true
+          fi
+          if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -f -t /usr/share/icons/hicolor || true
+          fi
+          if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q || true
+          fi
+          EOF
+          chmod 0755 pkg/DEBIAN/postinst
+
+          cat << 'EOF' > pkg/DEBIAN/postrm
+          #!/bin/sh
+          set -e
+          if command -v udevadm >/dev/null 2>&1; then
+            udevadm control --reload-rules || true
+          fi
+          EOF
+          chmod 0755 pkg/DEBIAN/postrm
+
+          fakeroot dpkg-deb --build pkg "hori-control-systems-manager_${VERSION}_all.deb"
+
+      - name: Upload DEB artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: hori-control-systems-manager-deb
+          path: "*.deb"
+
+      - name: Attach DEB to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: "*.deb"
