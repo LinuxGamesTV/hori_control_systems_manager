@@ -27,7 +27,7 @@ jobs:
             meson ninja-build gettext pkg-config \
             python3 python3-gi python3-gi-cairo \
             python3-evdev python3-pyudev python3-usb \
-            python3-matplotlib python3-scipy \
+             python3-xdg python3-matplotlib python3-scipy \
             libgirepository1.0-dev libgtk-3-dev \
             dpkg-dev fakeroot
 
