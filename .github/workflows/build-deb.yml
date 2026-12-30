@@ -37,12 +37,22 @@ jobs:
           meson setup build --prefix=/usr --buildtype=release
           DESTDIR=$PWD/pkg ninja -C build install
 
+          # Python-Module für alle Debian/Ubuntu-Versionen nach /usr/lib/python3/dist-packages legen
+          SITE_PKG=$(find pkg/usr/lib -type d \( -name "site-packages" -o -name "dist-packages" \) | head -n1)
+          if [ -n "$SITE_PKG" ] && [ "$SITE_PKG" != "pkg/usr/lib/python3/dist-packages" ]; then
+            mkdir -p pkg/usr/lib/python3/dist-packages
+            cp -a "$SITE_PKG"/* pkg/usr/lib/python3/dist-packages/
+            rm -rf pkg/usr/lib/python3.*
+            sed -i "s|pythondir = '.*'|pythondir = '/usr/lib/python3/dist-packages'|" pkg/usr/bin/hori_control_systems_manager
+          fi
+
       - name: Create DEBIAN control and maintainer scripts
         run: |
+          BASE_VER=$(grep -oE "version\s*:\s*'[^']+'" meson.build | head -n1 | cut -d"'" -f2)
           if [[ "${{ github.ref }}" == refs/tags/* ]]; then
             VERSION="${GITHUB_REF#refs/tags/v}"
           else
-            VERSION="0.0.7+git$(git rev-parse --short HEAD)"
+            VERSION="${BASE_VER}+git$(git rev-parse --short HEAD)"
           fi
 
           mkdir -p pkg/DEBIAN
