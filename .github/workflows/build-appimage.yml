@@ -47,9 +47,24 @@ jobs:
           fi
           sed -i "s/version: latest/version: ${VERSION}/" AppImageBuilder.yml
 
-      - name: Build AppImage
+      - name: Build AppDir
         run: |
-          appimage-builder --recipe AppImageBuilder.yml --skip-test
+          appimage-builder --recipe AppImageBuilder.yml --skip-test --skip-appimage
+
+      - name: Patch matplotlib data path in AppDir
+        run: |
+          python3 - << 'EOF'
+          p = "AppDir/usr/lib/python3/dist-packages/matplotlib/__init__.py"
+          txt = open(p).read()
+          expr = "os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', 'share', 'matplotlib', 'mpl-data'))"
+          txt = txt.replace("'/usr/share/matplotlib/mpl-data'", expr).replace('"/usr/share/matplotlib/mpl-data"', expr)
+          open(p, "w").write(txt)
+          assert "/usr/share/matplotlib/mpl-data" not in txt
+          EOF
+
+      - name: Package AppImage
+        run: |
+          appimage-builder --recipe AppImageBuilder.yml --skip-script --skip-test
 
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@v7
