@@ -94,17 +94,6 @@ if 'LC_ALL' in os.environ and os.environ['LC_ALL'] == 'C' and 'LANG' in os.envir
     os.environ['LC_ALL'] = os.environ['LANG']
 locale.setlocale(locale.LC_ALL, '')
 
-_mpl_bundled = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'share', 'matplotlib', 'mpl-data'))
-if os.path.isdir(_mpl_bundled):
-    _orig_open = builtins.open
-    def _appimage_open(file, *args, **kwargs):
-        if isinstance(file, (str, os.PathLike)):
-            s = os.fspath(file)
-            if s.startswith('/usr/share/matplotlib/mpl-data'):
-                file = _mpl_bundled + s[len('/usr/share/matplotlib/mpl-data'):]
-        return _orig_open(file, *args, **kwargs)
-    builtins.open = _appimage_open
-
 if __name__ == '__main__':
     from hori_control_systems_manager.application import Application
     app = Application(version, pkgdatadir, icondir)
