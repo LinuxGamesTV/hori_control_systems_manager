@@ -64,15 +64,9 @@ jobs:
 
       - name: Package AppImage
         run: |
-          python3 - << 'EOF'
-          from appimagebuilder.recipe import Recipe
-          from appimagebuilder.commands.create_appimage import CreateAppImageCommand
-
-          recipe = Recipe()
-          recipe.load("AppImageBuilder.yml")
-          cmd = CreateAppImageCommand(recipe)
-          cmd.run() if hasattr(cmd, "run") else cmd()
-          EOF
+          APPRUN2=$(python3 -c "import appimagebuilder.modules.setup.apprun_2.apprun2 as m; print(m.__file__)")
+          sed -i 's/ubuntu_compat_linker_folder.symlink_to(symlink_dest)/ubuntu_compat_linker_folder.is_symlink() or ubuntu_compat_linker_folder.symlink_to(symlink_dest)/' "$APPRUN2"
+          appimage-builder --recipe AppImageBuilder.yml --skip-script --skip-test
 
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@v7
