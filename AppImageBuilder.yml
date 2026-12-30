@@ -9,6 +9,14 @@ script:
 
 AppDir:
   path: ./AppDir
+  after_bundle:
+    - |
+      MPL_INIT="AppDir/usr/lib/python3/dist-packages/matplotlib/__init__.py"
+      if [ -f "$MPL_INIT" ]; then
+        sed -i "s|'/usr/share/matplotlib/mpl-data'|os.path.join(os.environ.get('APPDIR', ''), 'usr/share/matplotlib/mpl-data')|g" "$MPL_INIT"
+        sed -i 's|"/usr/share/matplotlib/mpl-data"|os.path.join(os.environ.get("APPDIR", ""), "usr/share/matplotlib/mpl-data")|g' "$MPL_INIT"
+      fi
+
   app_info:
     id: io.github.LinuxGamesTV.hori_control_systems_manager
     name: Hori Control Systems Manager
