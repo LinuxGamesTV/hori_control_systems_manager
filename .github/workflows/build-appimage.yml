@@ -70,7 +70,8 @@ jobs:
 
           recipe = Recipe()
           recipe.load("AppImageBuilder.yml")
-          CreateAppImageCommand(recipe).run()
+          cmd = CreateAppImageCommand(recipe)
+          cmd.run() if hasattr(cmd, "run") else cmd()
           EOF
 
       - name: Upload AppImage artifact
