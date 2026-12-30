@@ -25,7 +25,8 @@ import os
 import sys
 import signal
 import locale
-import builtinsimport importlib.abc
+import builtins
+import importlib.abc
 import importlib.util
 
 _mpl_bundled = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'share', 'matplotlib', 'mpl-data'))
