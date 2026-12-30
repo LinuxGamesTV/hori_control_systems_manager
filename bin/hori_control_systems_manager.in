@@ -33,22 +33,21 @@ _mpl_bundled = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'sh
 if os.path.isdir(_mpl_bundled):
     os.environ['MATPLOTLIBDATA'] = _mpl_bundled
     _orig_open = builtins.open
-    _orig_isfile = os.path.isfile
-    _orig_isdir = os.path.isdir
+    _orig_stat = os.stat
+    _orig_lstat = os.lstat
 
     def _remap_mpl(p):
-        if isinstance(p, (str, os.PathLike)):
+        if type(p) is str and p.startswith('/usr/share/matplotlib/mpl-data'):
+            return _mpl_bundled + p[len('/usr/share/matplotlib/mpl-data'):]
+        if isinstance(p, os.PathLike):
             s = os.fspath(p)
-            if s.startswith('/usr/share/matplotlib/mpl-data'):
+            if type(s) is str and s.startswith('/usr/share/matplotlib/mpl-data'):
                 return _mpl_bundled + s[len('/usr/share/matplotlib/mpl-data'):]
         return p
 
-    def _appimage_open(file, *args, **kwargs):
-        return _orig_open(_remap_mpl(file), *args, **kwargs)
-
-    builtins.open = _appimage_open
-    os.path.isfile = lambda p: _orig_isfile(_remap_mpl(p))
-    os.path.isdir = lambda p: _orig_isdir(_remap_mpl(p))
+    builtins.open = lambda f, *a, **kw: _orig_open(_remap_mpl(f), *a, **kw)
+    os.stat = lambda p, *a, **kw: _orig_stat(_remap_mpl(p), *a, **kw)
+    os.lstat = lambda p, *a, **kw: _orig_lstat(_remap_mpl(p), *a, **kw)
 
 version = '@VERSION@'
 pythondir = '@pythondir@'
