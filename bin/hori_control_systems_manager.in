@@ -1,5 +1,4 @@
 #!@PYTHON@
-
 # Hori Control Systems Manager
 #
 # based on Oversteer
@@ -20,21 +19,37 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+# along with this program.  If not, see <http://gnu.org>.
 
 import os
 import sys
 import signal
 import locale
 
-sys.path.insert(1, '@pythondir@')
-
 version = '@VERSION@'
+pythondir = '@pythondir@'
 pkgdatadir = '@pkgdatadir@'
 localedir = '@localedir@'
 icondir = '@icondir@'
+
+appdir = os.environ.get('APPDIR')
 builddir = os.environ.get('MESON_BUILD_ROOT')
-if builddir:
+
+if appdir:
+    # Meson installiert auf Ubuntu/Debian je nach Umgebung nach dist-packages oder site-packages
+    for subdir in ('dist-packages', 'site-packages'):
+        candidate = os.path.join(
+            appdir, 'usr', 'lib',
+            f'python{sys.version_info.major}.{sys.version_info.minor}',
+            subdir
+        )
+        if os.path.isdir(candidate):
+            pythondir = candidate
+            break
+    pkgdatadir = os.path.join(appdir, 'usr', 'share', 'hori_control_systems_manager')
+    localedir = os.path.join(appdir, 'usr', 'share', 'locale')
+    icondir = os.path.join(appdir, 'usr', 'share', 'icons')
+elif builddir:
     srcdir = os.environ['MESON_SOURCE_ROOT']
     pkgdatadir = os.path.join(builddir, 'data')
     sys.dont_write_bytecode = True
@@ -43,6 +58,8 @@ if builddir:
     if not os.path.exists(os.path.join(builddir, 'data/udev')):
         os.symlink(os.path.join(srcdir, 'data/udev'),
                 os.path.join(builddir, 'data/udev'))
+
+sys.path.insert(1, pythondir)
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
