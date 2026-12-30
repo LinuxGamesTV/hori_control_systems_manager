@@ -7,21 +7,19 @@ script:
   # udev-Regeln aus dem AppDir entfernen (werden im AppImage nicht ausgewertet)
   - rm -rf AppDir/lib/udev
 
+after_bundle:
+  - |
+    MPL_INIT="AppDir/usr/lib/python3/dist-packages/matplotlib/__init__.py"
+    python3 -c "
+    p = '$MPL_INIT'
+    txt = open(p).read()
+    expr = \"os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', 'share', 'matplotlib', 'mpl-data'))\"
+    txt = txt.replace(\"'/usr/share/matplotlib/mpl-data'\", expr).replace('\"/usr/share/matplotlib/mpl-data\"', expr)
+    open(p, 'w').write(txt)
+    "
+
 AppDir:
   path: ./AppDir
-  after_bundle:
-    - |
-      MPL_INIT="AppDir/usr/lib/python3/dist-packages/matplotlib/__init__.py"
-      if [ -f "$MPL_INIT" ]; then
-        python3 -c "
-      p = '$MPL_INIT'
-      txt = open(p).read()
-      expr = \"os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', 'share', 'matplotlib', 'mpl-data'))\"
-      txt = txt.replace(\"'/usr/share/matplotlib/mpl-data'\", expr).replace('\"/usr/share/matplotlib/mpl-data\"', expr)
-      open(p, 'w').write(txt)
-      "
-      fi
-
   app_info:
     id: io.github.LinuxGamesTV.hori_control_systems_manager
     name: Hori Control Systems Manager
