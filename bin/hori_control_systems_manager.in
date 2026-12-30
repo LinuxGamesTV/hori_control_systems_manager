@@ -49,6 +49,7 @@ if appdir:
     pkgdatadir = os.path.join(appdir, 'usr', 'share', 'hori_control_systems_manager')
     localedir = os.path.join(appdir, 'usr', 'share', 'locale')
     icondir = os.path.join(appdir, 'usr', 'share', 'icons')
+    os.environ.setdefault('MATPLOTLIBDATA', os.path.join(appdir, 'usr', 'share', 'matplotlib', 'mpl-data'))
 elif builddir:
     srcdir = os.environ['MESON_SOURCE_ROOT']
     pkgdatadir = os.path.join(builddir, 'data')
