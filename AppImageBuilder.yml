@@ -16,6 +16,13 @@ AppDir:
     version: latest
     exec: usr/bin/python3
     exec_args: "$APPDIR/usr/bin/hori_control_systems_manager $@"
+    
+script:
+  - rm -rf AppDir build
+  - meson setup build --prefix=/usr --buildtype=release
+  - DESTDIR=$PWD/AppDir ninja -C build install
+  - rm -rf AppDir/lib/udev
+  - pip3 install --no-cache-dir --target=AppDir/usr/lib/python3/dist-packages matplotlib scipy
 
   apt:
     arch: amd64
@@ -32,8 +39,7 @@ AppDir:
       - python3-evdev
       - python3-pyudev
       - python3-usb
-      - python3-matplotlib
-      - python3-scipy
+      - python3-pip
       - python3-xdg
       - python3-pyxdg
       - gir1.2-gtk-3.0
