@@ -25,29 +25,57 @@ import os
 import sys
 import signal
 import locale
-import builtins
+import builtinsimport importlib.abc
+import importlib.util
 
-# Im AppImage (oder relokatiblen Prefix) mpl-data relativ zum Binary setzen
-_prefix = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 _mpl_bundled = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'share', 'matplotlib', 'mpl-data'))
 if os.path.isdir(_mpl_bundled):
     os.environ['MATPLOTLIBDATA'] = _mpl_bundled
-    _orig_open = builtins.open
-    _orig_stat = os.stat
-    _orig_lstat = os.lstat
 
-    def _remap_mpl(p):
-        if type(p) is str and p.startswith('/usr/share/matplotlib/mpl-data'):
-            return _mpl_bundled + p[len('/usr/share/matplotlib/mpl-data'):]
-        if isinstance(p, os.PathLike):
-            s = os.fspath(p)
-            if type(s) is str and s.startswith('/usr/share/matplotlib/mpl-data'):
-                return _mpl_bundled + s[len('/usr/share/matplotlib/mpl-data'):]
-        return p
+    class _MplLoader(importlib.abc.Loader):
+        def __init__(self, orig_loader):
+            self.orig_loader = orig_loader
+        def create_module(self, spec):
+            return self.orig_loader.create_module(spec)
+        def exec_module(self, module):
+            import pathlib
+            _orig_exists = pathlib.Path.exists
+            _orig_open = builtins.open
+            _prefix = '/usr/share/matplotlib/mpl-data'
 
-    builtins.open = lambda f, *a, **kw: _orig_open(_remap_mpl(f), *a, **kw)
-    os.stat = lambda p, *a, **kw: _orig_stat(_remap_mpl(p), follow_symlinks=a[0]) if a else _orig_stat(_remap_mpl(p), **kw)
-    os.lstat = lambda p, *a, **kw: _orig_lstat(_remap_mpl(p), **kw)
+            def _patched_exists(self):
+                if str(self) == _prefix:
+                    return True
+                return _orig_exists(self)
+
+            def _patched_open(f, *a, **kw):
+                if isinstance(f, (str, os.PathLike)):
+                    s = os.fspath(f)
+                    if s.startswith(_prefix):
+                        f = _mpl_bundled + s[len(_prefix):]
+                return _orig_open(f, *a, **kw)
+
+            pathlib.Path.exists = _patched_exists
+            builtins.open = _patched_open
+            try:
+                self.orig_loader.exec_module(module)
+            finally:
+                pathlib.Path.exists = _orig_exists
+                builtins.open = _orig_open
+            module.get_data_path = lambda: _mpl_bundled
+            module._get_data_path = lambda: _mpl_bundled
+
+    class _MplFinder(importlib.abc.MetaPathFinder):
+        def find_spec(self, fullname, path, target=None):
+            if fullname == 'matplotlib':
+                sys.meta_path.remove(self)
+                spec = importlib.util.find_spec(fullname)
+                if spec and spec.loader:
+                    spec.loader = _MplLoader(spec.loader)
+                return spec
+            return None
+
+    sys.meta_path.insert(0, _MplFinder())
 
 version = '@VERSION@'
 pythondir = '@pythondir@'
