@@ -32,9 +32,9 @@ jobs:
 
       - name: Install appimage-builder
         run: |
-          pip3 install --upgrade pip
-          pip3 install git+https://github.com
-
+            pip3 install --upgrade pip
+            pip3 install appimage-builder
+          
       - name: Set version from tag or commit
         run: |
           if [[ "${{ github.ref }}" == refs/tags/* ]]; then
