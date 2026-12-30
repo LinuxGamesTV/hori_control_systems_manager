@@ -25,6 +25,7 @@ AppDir:
       - sourceline: deb http://archive.ubuntu.com/ubuntu/ jammy-updates main restricted universe multiverse
       - sourceline: deb http://security.ubuntu.com/ubuntu/ jammy-security main restricted universe multiverse
     include:
+      - libc6
       - python3
       - python3-gi
       - python3-gi-cairo
