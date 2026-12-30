@@ -13,8 +13,13 @@ AppDir:
     - |
       MPL_INIT="AppDir/usr/lib/python3/dist-packages/matplotlib/__init__.py"
       if [ -f "$MPL_INIT" ]; then
-        sed -i "s|'/usr/share/matplotlib/mpl-data'|os.path.join(os.environ.get('APPDIR', ''), 'usr/share/matplotlib/mpl-data')|g" "$MPL_INIT"
-        sed -i 's|"/usr/share/matplotlib/mpl-data"|os.path.join(os.environ.get("APPDIR", ""), "usr/share/matplotlib/mpl-data")|g' "$MPL_INIT"
+        python3 -c "
+      p = '$MPL_INIT'
+      txt = open(p).read()
+      expr = \"os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', 'share', 'matplotlib', 'mpl-data'))\"
+      txt = txt.replace(\"'/usr/share/matplotlib/mpl-data'\", expr).replace('\"/usr/share/matplotlib/mpl-data\"', expr)
+      open(p, 'w').write(txt)
+      "
       fi
 
   app_info:
