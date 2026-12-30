@@ -65,10 +65,8 @@ jobs:
       - name: Build AppImage
         run: |
           rm -rf AppDir
-          ARCHIVE_URL=$(grep -m1 -oE 'http://[^ ]+/ubuntu/?' /etc/apt/sources.list)
-          sed -i "s|http://ubuntu.com|${ARCHIVE_URL}|g" AppImageBuilder.yml
           appimage-builder --recipe AppImageBuilder.yml --skip-test
-
+          
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@v7
         with:
