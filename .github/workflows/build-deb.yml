@@ -64,7 +64,7 @@ jobs:
           Priority: optional
           Architecture: all
           Maintainer: Peter Stein <linuxgamestv@gmail.com>
-          Depends: python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, python3-evdev, python3-pyudev, python3-usb, python3-matplotlib, python3-scipy, librsvg2-common
+          Depends: python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, python3-evdev, python3-pyudev, python3-usb, python3-xdg, python3-matplotlib, python3-scipy, librsvg2-common
           Description: Configuration and testing tool for HORI Force Feedback Truck Control System
            A GTK3 desktop application to configure steering angle, force feedback,
            compatibility modes, and test axes/buttons on Linux.
