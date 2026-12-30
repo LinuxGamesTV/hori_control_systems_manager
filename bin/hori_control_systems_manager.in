@@ -25,59 +25,6 @@ import os
 import sys
 import signal
 import locale
-import builtins
-import importlib.abc
-import importlib.util
-
-_mpl_bundled = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'share', 'matplotlib', 'mpl-data'))
-if os.path.isdir(_mpl_bundled):
-    os.environ['MATPLOTLIBDATA'] = _mpl_bundled
-
-    class _MplLoader(importlib.abc.Loader):
-        def __init__(self, orig_loader):
-            self.orig_loader = orig_loader
-        def create_module(self, spec):
-            return self.orig_loader.create_module(spec)
-        def exec_module(self, module):
-            import pathlib
-            _orig_exists = pathlib.Path.exists
-            _orig_open = builtins.open
-            _prefix = '/usr/share/matplotlib/mpl-data'
-            
-            def _patched_exists(self):
-                s = str(self)
-                if s.startswith(_prefix):
-                    return _orig_exists(pathlib.Path(_mpl_bundled + s[len(_prefix):]))
-                return _orig_exists(self)
-                
-            def _patched_open(f, *a, **kw):
-                if isinstance(f, (str, os.PathLike)):
-                    s = os.fspath(f)
-                    if s.startswith(_prefix):
-                        f = _mpl_bundled + s[len(_prefix):]
-                return _orig_open(f, *a, **kw)
-
-            pathlib.Path.exists = _patched_exists
-            builtins.open = _patched_open
-            try:
-                self.orig_loader.exec_module(module)
-            finally:
-                pathlib.Path.exists = _orig_exists
-                builtins.open = _orig_open
-            module.get_data_path = lambda: _mpl_bundled
-            module._get_data_path = lambda: _mpl_bundled
-
-    class _MplFinder(importlib.abc.MetaPathFinder):
-        def find_spec(self, fullname, path, target=None):
-            if fullname == 'matplotlib':
-                sys.meta_path.remove(self)
-                spec = importlib.util.find_spec(fullname)
-                if spec and spec.loader:
-                    spec.loader = _MplLoader(spec.loader)
-                return spec
-            return None
-
-    sys.meta_path.insert(0, _MplFinder())
 
 version = '@VERSION@'
 pythondir = '@pythondir@'
@@ -89,7 +36,6 @@ appdir = os.environ.get('APPDIR')
 builddir = os.environ.get('MESON_BUILD_ROOT')
 
 if appdir:
-    # Meson installiert auf Ubuntu/Debian je nach Umgebung nach dist-packages oder site-packages
     for subdir in ('dist-packages', 'site-packages'):
         candidate = os.path.join(
             appdir, 'usr', 'lib',
@@ -102,7 +48,6 @@ if appdir:
     pkgdatadir = os.path.join(appdir, 'usr', 'share', 'hori_control_systems_manager')
     localedir = os.path.join(appdir, 'usr', 'share', 'locale')
     icondir = os.path.join(appdir, 'usr', 'share', 'icons')
-    os.environ.setdefault('MATPLOTLIBDATA', os.path.join(appdir, 'usr', 'share', 'matplotlib', 'mpl-data'))
 elif builddir:
     srcdir = os.environ['MESON_SOURCE_ROOT']
     pkgdatadir = os.path.join(builddir, 'data')
