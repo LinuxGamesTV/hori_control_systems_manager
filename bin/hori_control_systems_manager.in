@@ -29,9 +29,26 @@ import builtins
 
 # Im AppImage (oder relokatiblen Prefix) mpl-data relativ zum Binary setzen
 _prefix = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-_mpl_data = os.path.join(_prefix, 'share', 'matplotlib', 'mpl-data')
-if os.path.isdir(_mpl_data):
-    os.environ['MATPLOTLIBDATA'] = _mpl_data
+_mpl_bundled = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'share', 'matplotlib', 'mpl-data'))
+if os.path.isdir(_mpl_bundled):
+    os.environ['MATPLOTLIBDATA'] = _mpl_bundled
+    _orig_open = builtins.open
+    _orig_isfile = os.path.isfile
+    _orig_isdir = os.path.isdir
+
+    def _remap_mpl(p):
+        if isinstance(p, (str, os.PathLike)):
+            s = os.fspath(p)
+            if s.startswith('/usr/share/matplotlib/mpl-data'):
+                return _mpl_bundled + s[len('/usr/share/matplotlib/mpl-data'):]
+        return p
+
+    def _appimage_open(file, *args, **kwargs):
+        return _orig_open(_remap_mpl(file), *args, **kwargs)
+
+    builtins.open = _appimage_open
+    os.path.isfile = lambda p: _orig_isfile(_remap_mpl(p))
+    os.path.isdir = lambda p: _orig_isdir(_remap_mpl(p))
 
 version = '@VERSION@'
 pythondir = '@pythondir@'
