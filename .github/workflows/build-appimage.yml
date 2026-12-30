@@ -62,11 +62,12 @@ jobs:
           assert "/usr/share/matplotlib/mpl-data" not in txt
           EOF
 
-      - name: Package AppImage
+      - name: Build AppImage
         run: |
-          APPRUN2=$(python3 -c "import appimagebuilder.modules.setup.apprun_2.apprun2 as m; print(m.__file__)")
-          sed -i 's/ubuntu_compat_linker_folder.symlink_to(symlink_dest)/ubuntu_compat_linker_folder.is_symlink() or ubuntu_compat_linker_folder.symlink_to(symlink_dest)/' "$APPRUN2"
-          appimage-builder --recipe AppImageBuilder.yml --skip-script --skip-test
+          rm -rf AppDir
+          ARCHIVE_URL=$(grep -m1 -oE 'http://[^ ]+/ubuntu/?' /etc/apt/sources.list)
+          sed -i "s|http://ubuntu.com|${ARCHIVE_URL}|g" AppImageBuilder.yml
+          appimage-builder --recipe AppImageBuilder.yml --skip-test
 
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@v7
