@@ -1,0 +1,77 @@
+version: 1
+
+script:
+  - rm -rf AppDir build
+  - meson setup build --prefix=/usr --buildtype=release
+  - DESTDIR=$PWD/AppDir ninja -C build install
+  # udev-Regeln aus dem AppDir entfernen (werden im AppImage nicht ausgewertet)
+  - rm -rf AppDir/lib/udev
+
+AppDir:
+  path: ./AppDir
+  app_info:
+    id: io.github.LinuxGamesTV.hori_control_systems_manager
+    name: Hori Control Systems Manager
+    icon: io.github.LinuxGamesTV.hori_control_systems_manager
+    version: latest
+    exec: usr/bin/python3
+    exec_args: "$APPDIR/usr/bin/hori_control_systems_manager $@"
+
+  apt:
+    arch: amd64
+    allow_unauthenticated: true
+    sources:
+      - sourceline: deb http://ubuntu.com jammy main restricted universe multiverse
+      - sourceline: deb http://ubuntu.com jammy-updates main restricted universe multiverse
+      - sourceline: deb http://ubuntu.com jammy-security main restricted universe multiverse
+    include:
+      - python3
+      - python3-gi
+      - python3-gi-cairo
+      - python3-evdev
+      - python3-pyudev
+      - python3-usb
+      - python3-matplotlib
+      - python3-scipy
+      - gir1.2-gtk-3.0
+      - gir1.2-glib-2.0
+      - gir1.2-gdkpixbuf-2.0
+      - gir1.2-pango-1.0
+      - libgtk-3-0
+      - adwaita-icon-theme
+      - shared-mime-info
+    exclude:
+      - humanity-icon-theme
+      - hicolor-icon-theme
+      - ubuntu-mono
+
+  files:
+    exclude:
+      - usr/share/man
+      - usr/share/doc/*/README.*
+      - usr/share/doc/*/changelog.*
+      - usr/share/doc/*/NEWS.*
+      - usr/share/doc/*/TODO.*
+      - usr/lib/python3*/**/tests
+      - usr/lib/python3*/**/test
+
+  runtime:
+    env:
+      PYTHONPATH: "$APPDIR/usr/lib/python3/dist-packages:$APPDIR/usr/lib/python3.10/site-packages"
+      GI_TYPELIB_PATH: "$APPDIR/usr/lib/x86_64-linux-gnu/girepository-1.0:$APPDIR/usr/lib/girepository-1.0"
+      GSETTINGS_SCHEMA_DIR: "$APPDIR/usr/share/glib-2.0/schemas"
+      XDG_DATA_DIRS: "$APPDIR/usr/share:${XDG_DATA_DIRS}"
+
+  test:
+    fedora-30:
+      image: appimagecrafters/tests-env:fedora-30
+      command: ./AppRun --help
+      use_host_x: true
+    debian-stable:
+      image: appimagecrafters/tests-env:debian-stable
+      command: ./AppRun --help
+      use_host_x: true
+
+AppImage:
+  arch: x86_64
+  update-information: guess
