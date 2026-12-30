@@ -65,19 +65,12 @@ jobs:
       - name: Package AppImage
         run: |
           python3 - << 'EOF'
-          import yaml
-          from pathlib import Path
-          from appimagebuilder.modules.deploy.appimage import AppImageCreator
+          from appimagebuilder.recipe import Recipe
+          from appimagebuilder.commands.create_appimage import CreateAppImageCommand
 
-          recipe = yaml.safe_load(open("AppImageBuilder.yml"))
-          info = recipe["AppDir"]["app_info"]
-          creator = AppImageCreator(
-              app_dir=Path("AppDir"),
-              app_name=info["name"],
-              app_version=str(info["version"]),
-              arch="x86_64",
-          )
-          creator.create()
+          recipe = Recipe()
+          recipe.load("AppImageBuilder.yml")
+          CreateAppImageCommand(recipe).run()
           EOF
 
       - name: Upload AppImage artifact
