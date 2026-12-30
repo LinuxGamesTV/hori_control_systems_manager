@@ -7,17 +7,6 @@ script:
   # udev-Regeln aus dem AppDir entfernen (werden im AppImage nicht ausgewertet)
   - rm -rf AppDir/lib/udev
 
-after_bundle:
-  - |
-    MPL_INIT="AppDir/usr/lib/python3/dist-packages/matplotlib/__init__.py"
-    python3 -c "
-    p = '$MPL_INIT'
-    txt = open(p).read()
-    expr = \"os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', 'share', 'matplotlib', 'mpl-data'))\"
-    txt = txt.replace(\"'/usr/share/matplotlib/mpl-data'\", expr).replace('\"/usr/share/matplotlib/mpl-data\"', expr)
-    open(p, 'w').write(txt)
-    "
-
 AppDir:
   path: ./AppDir
   app_info:
