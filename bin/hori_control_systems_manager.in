@@ -26,6 +26,12 @@ import sys
 import signal
 import locale
 
+# Im AppImage (oder relokatiblen Prefix) mpl-data relativ zum Binary setzen
+_prefix = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+_mpl_data = os.path.join(_prefix, 'share', 'matplotlib', 'mpl-data')
+if os.path.isdir(_mpl_data):
+    os.environ['MATPLOTLIBDATA'] = _mpl_data
+
 version = '@VERSION@'
 pythondir = '@pythondir@'
 pkgdatadir = '@pkgdatadir@'
