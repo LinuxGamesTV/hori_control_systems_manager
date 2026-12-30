@@ -43,12 +43,13 @@ if os.path.isdir(_mpl_bundled):
             _orig_exists = pathlib.Path.exists
             _orig_open = builtins.open
             _prefix = '/usr/share/matplotlib/mpl-data'
-
+            
             def _patched_exists(self):
-                if str(self) == _prefix:
-                    return True
+                s = str(self)
+                if s.startswith(_prefix):
+                    return _orig_exists(pathlib.Path(_mpl_bundled + s[len(_prefix):]))
                 return _orig_exists(self)
-
+                
             def _patched_open(f, *a, **kw):
                 if isinstance(f, (str, os.PathLike)):
                     s = os.fspath(f)
