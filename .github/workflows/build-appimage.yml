@@ -33,7 +33,7 @@ jobs:
       - name: Install appimage-builder
         run: |
             pip3 install --upgrade pip
-            pip3 install appimage-builder
+            pip3 install git+https://github.com/AppImageCrafters/appimage-builder.git
           
       - name: Set version from tag or commit
         run: |
