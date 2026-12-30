@@ -88,6 +88,9 @@ You will find a .deb file in the realeses from version 0.0.7
 
 ### Gentoo
 
+### RPM based Distributions
+You will find a .rpm file in the realeses from version 0.0.7
+
 ### opensuse Tumleweed
 
 `sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Tumbleweed Hori && zypper in hori_control_systems_manager hori_control_systems`
