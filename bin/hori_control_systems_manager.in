@@ -36,6 +36,15 @@ appdir = os.environ.get('APPDIR')
 builddir = os.environ.get('MESON_BUILD_ROOT')
 
 if appdir:
+    _loaders_dir = os.path.join(appdir, 'usr', 'lib', 'x86_64-linux-gnu', 'gdk-pixbuf-2.0', '2.10.0', 'loaders')
+    _orig_cache = os.path.join(appdir, 'usr', 'lib', 'x86_64-linux-gnu', 'gdk-pixbuf-2.0', '2.10.0', 'loaders.cache')
+    if os.path.isfile(_orig_cache):
+        _tmp_cache = os.path.join('/tmp', f'hori-pixbuf-loaders-{os.getuid()}.cache')
+        with open(_orig_cache, 'r', encoding='utf-8') as f:
+            _data = f.read().replace('/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders', _loaders_dir)
+        with open(_tmp_cache, 'w', encoding='utf-8') as f:
+            f.write(_data)
+        os.environ['GDK_PIXBUF_MODULE_FILE'] = _tmp_cache
     for subdir in ('dist-packages', 'site-packages'):
         candidate = os.path.join(
             appdir, 'usr', 'lib',
