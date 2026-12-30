@@ -6,6 +6,8 @@ script:
   - DESTDIR=$PWD/AppDir ninja -C build install
   # udev-Regeln aus dem AppDir entfernen (werden im AppImage nicht ausgewertet)
   - rm -rf AppDir/lib/udev
+  - pip3 install --no-cache-dir --target=AppDir/usr/lib/python3/dist-packages matplotlib scipy
+
 
 AppDir:
   path: ./AppDir
@@ -17,13 +19,6 @@ AppDir:
     exec: usr/bin/python3
     exec_args: "$APPDIR/usr/bin/hori_control_systems_manager $@"
     
-script:
-  - rm -rf AppDir build
-  - meson setup build --prefix=/usr --buildtype=release
-  - DESTDIR=$PWD/AppDir ninja -C build install
-  - rm -rf AppDir/lib/udev
-  - pip3 install --no-cache-dir --target=AppDir/usr/lib/python3/dist-packages matplotlib scipy
-
   apt:
     arch: amd64
     allow_unauthenticated: true
