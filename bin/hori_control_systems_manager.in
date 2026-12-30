@@ -25,6 +25,7 @@ import os
 import sys
 import signal
 import locale
+import builtins
 
 # Im AppImage (oder relokatiblen Prefix) mpl-data relativ zum Binary setzen
 _prefix = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
