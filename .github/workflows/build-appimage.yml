@@ -64,14 +64,21 @@ jobs:
 
       - name: Package AppImage
         run: |
-          APPIMAGETOOL=$(find ~/.cache -name "appimagetool*.AppImage" 2>/dev/null | head -n1)
-          if [ -z "$APPIMAGETOOL" ]; then
-            wget -q https://github.com -O /tmp/appimagetool
-            chmod +x /tmp/appimagetool
-            APPIMAGETOOL=/tmp/appimagetool
-          fi
-          VERSION=$(grep -E '^\s*version:' AppImageBuilder.yml | awk '{print $2}')
-          ARCH=x86_64 "$APPIMAGETOOL" --appimage-extract-and-run AppDir "Hori_Control_Systems_Manager-${VERSION}-x86_64.AppImage"
+          python3 - << 'EOF'
+          import yaml
+          from pathlib import Path
+          from appimagebuilder.modules.deploy.appimage import AppImageCreator
+
+          recipe = yaml.safe_load(open("AppImageBuilder.yml"))
+          info = recipe["AppDir"]["app_info"]
+          creator = AppImageCreator(
+              app_dir=Path("AppDir"),
+              app_name=info["name"],
+              app_version=str(info["version"]),
+              arch="x86_64",
+          )
+          creator.create()
+          EOF
 
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@v7
