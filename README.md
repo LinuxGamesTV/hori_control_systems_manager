@@ -75,11 +75,13 @@ system that should only performed by a system administrator or someone knowing
 what they're doing.
 
 ### AppImage
-
+You will find a AppImage file in the realeses from version 0.0.7
 
 ### Linux
 Download the tar.gz, unpack it and copy the content as root in `/` 
 
+### Debian and Debian derivatives, like Ubuntu and Co
+You will find a .deb file in the realeses from version 0.0.7
 
 ### Arch
 
