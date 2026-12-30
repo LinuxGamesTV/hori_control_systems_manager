@@ -46,8 +46,8 @@ if os.path.isdir(_mpl_bundled):
         return p
 
     builtins.open = lambda f, *a, **kw: _orig_open(_remap_mpl(f), *a, **kw)
-    os.stat = lambda p, *a, **kw: _orig_stat(_remap_mpl(p), *a, **kw)
-    os.lstat = lambda p, *a, **kw: _orig_lstat(_remap_mpl(p), *a, **kw)
+    os.stat = lambda p, *a, **kw: _orig_stat(_remap_mpl(p), follow_symlinks=a[0]) if a else _orig_stat(_remap_mpl(p), **kw)
+    os.lstat = lambda p, *a, **kw: _orig_lstat(_remap_mpl(p), **kw)
 
 version = '@VERSION@'
 pythondir = '@pythondir@'
