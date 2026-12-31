@@ -93,7 +93,7 @@ sudo curl -fsSL https://raw.githubusercontent.com/LinuxGamesTV/hori_control_syst
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
-
+  
 ### Generic Linux (tar.gz)
 Download the .tar.gz archive from the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page, unpack it, and copy the contents as root into /.  
 after that run:
@@ -101,19 +101,20 @@ after that run:
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
+  
 ### Debian and Debian Derivatives (Ubuntu, Linux Mint, Pop!_OS, etc.)
 Starting with version 0.0.7, a .deb package is available on the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page:
 `sudo apt install ./hori-control-systems-manager_*_all.deb`
 
-
+    
 ### Arch / Gentoo
 _Packages/PKGBUILD/Ebuild coming soon._
 
 
 ### Other RPM-Based Distributions
 Starting with version 0.0.7, a .rpm package is available on the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page
-
-
+  
+    
 ### opensuse Tumleweed
 ```
 sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Tumbleweed/home:BdMdesigN:kernel.repo
@@ -121,6 +122,7 @@ sudo zypper ref
 sudo zypper in hori_control_systems_manager hori_control_systems
 ```
 
+    
 ### opensuse Slowroll
 ```
 sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Slowroll/home:BdMdesigN:kernel.repo
@@ -128,11 +130,10 @@ sudo zypper ref
 sudo zypper in hori_control_systems_manager hori_control_systems
 ```
 
-
+    
 ### Flathub
 _Flatpak build coming soon._
-
-
+  
 #### Permissions
 
 After installing the Flatpak package, permission files have to be installed manually.
