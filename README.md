@@ -84,12 +84,10 @@ _(Note: The system-wide udev rules are still required so the application can acc
 __Installing the udev Rules (Required for AppImage)__
 Because an AppImage cannot install system files automatically, copy the udev rules into
 `/etc/udev/rules.d/` once so the application can access the wheel without root permissions:
-`
-...
+```
 sudo curl -fsSL https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/udev/99-hori-wheel.rules -o /etc/udev/rules.d/99-hori-wheel.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
-...
-`
+```
 
 
 ### Generic Linux (tar.gz)
