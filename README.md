@@ -77,8 +77,10 @@ what they're doing.
 
 ### AppImage (All Distributions)
 Starting with version 0.0.7, an .AppImage file is available on the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page:
-`chmod +x Hori_Control_Systems_Manager-*-x86_64.AppImage
-./Hori_Control_Systems_Manager-*-x86_64.AppImage`
+```
+chmod +x Hori_Control_Systems_Manager-*-x86_64.AppImage
+./Hori_Control_Systems_Manager-*-x86_64.AppImage
+```
 > [!NOTE]
 > The system-wide udev rules are still required so the application can access the wheel without root permissions.
 
