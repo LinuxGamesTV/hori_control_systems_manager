@@ -74,35 +74,58 @@ rights to perform the operation. These commands will make changes to your
 system that should only performed by a system administrator or someone knowing
 what they're doing.
 
-### AppImage
-You will find a AppImage file in the realeses from version 0.0.7
 
-### Linux
-Download the tar.gz, unpack it and copy the content as root in `/` 
+### AppImage (All Distributions)
+Starting with version 0.0.7, an .AppImage file is available on the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page:
+`chmod +x Hori_Control_Systems_Manager-*-x86_64.AppImage
+./Hori_Control_Systems_Manager-*-x86_64.AppImage`
+_(Note: The system-wide udev rules are still required so the application can access the wheel without root permissions.)_
 
-### Debian and Debian derivatives, like Ubuntu and Co
-You will find a .deb file in the realeses from version 0.0.7
+__Installing the udev Rules (Required for AppImage)__
+Because an AppImage cannot install system files automatically, copy the udev rules into
+`/etc/udev/rules.d/` once so the application can access the wheel without root permissions:
+`
+...
+sudo curl -fsSL https://raw.githubusercontent.com/LinuxGamesTV/hori_control_systems_manager/master/data/udev/99-hori-wheel.rules -o /etc/udev/rules.d/99-hori-wheel.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+...
+`
 
-### Arch
+
+### Generic Linux (tar.gz)
+Download the .tar.gz archive from the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page, unpack it, and copy the contents as root into /. 
 
 
-### Gentoo
+### Debian and Debian Derivatives (Ubuntu, Linux Mint, Pop!_OS, etc.)
+Starting with version 0.0.7, a .deb package is available on the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page:
+`sudo apt install ./hori-control-systems-manager_*_all.deb`
 
-### RPM based Distributions
-You will find a .rpm file in the realeses from version 0.0.7
+
+### Arch / Gentoo
+_Packages/PKGBUILD/Ebuild coming soon._
+
+
+### Other RPM-Based Distributions
+Starting with version 0.0.7, a .rpm package is available on the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page
+
 
 ### opensuse Tumleweed
-
-`sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Tumbleweed Hori && zypper in hori_control_systems_manager hori_control_systems`
-
+```
+sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Tumbleweed/home:BdMdesigN:kernel.repo
+sudo zypper ref
+sudo zypper in hori_control_systems_manager hori_control_systems
+```
 
 ### opensuse Slowroll
-
-`sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Slowroll Hori && zypper in hori_control_systems_manager hori_control_systems`
-
+```
+sudo zypper ar -f https://download.opensuse.org/repositories/home:/BdMdesigN:/kernel/openSUSE_Slowroll/home:BdMdesigN:kernel.repo
+sudo zypper ref
+sudo zypper in hori_control_systems_manager hori_control_systems
+```
 
 
 ### Flathub
+
 
 
 #### Permissions
@@ -123,6 +146,7 @@ sudo wget https://github.com/LinuxGamesTV/hori_control_systems_manager/raw/refs/
 Restart your computer, or reload udev rules with command:
 
 `sudo udevadm control --reload-rules && sudo udevadm trigger`.
+
 
 ### Other distributions
 
