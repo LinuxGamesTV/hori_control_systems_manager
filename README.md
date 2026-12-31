@@ -95,7 +95,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 
 ### Generic Linux (tar.gz)
-Download the .tar.gz archive from the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page, unpack it, and copy the contents as root into /. 
+Download the .tar.gz archive from the [Releases](https://github.com/LinuxGamesTV/hori_control_systems_manager/releases) page, unpack it, and copy the contents as root into /.  
 after that run:
 ```
 sudo udevadm control --reload-rules && sudo udevadm trigger
